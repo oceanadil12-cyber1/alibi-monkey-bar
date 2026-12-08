@@ -11,7 +11,7 @@
   <link rel="preload" href="fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/playfair-display-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="images/site/neon-alibi-sign-1600.webp" as="image" fetchpriority="high">
-  <link rel="stylesheet" href="css/style.css?v=20261104f">
+  <link rel="stylesheet" href="css/style.css?v=20261208a">
 </head>
 <body>
 
@@ -72,9 +72,11 @@
       </div>
 
       <!-- Instagram feed (Elfsight) — newest first. js/instagram-more.js shows the first
-           20 posts, then 8 more per "See More Posts" click (data-ig-first / data-ig-step).
+           8 posts, then 8 more per "See More Posts" click (data-ig-first / data-ig-step).
+           Elfsight sends each photo at full size (about 1 MB), so a small first batch
+           keeps the page fast on phones.
            Needs an Elfsight Instagram Feed widget set to Layout: Grid with "Load More" on. -->
-      <div class="instagram-feed" data-ig-paged data-ig-first="20" data-ig-step="8">
+      <div class="instagram-feed" data-ig-paged data-ig-first="8" data-ig-step="8">
         <div class="elfsight-app-f1284aae-14c4-406d-a843-ef1a9db4b3b8"></div>
       </div>
       <div class="ig-more">

@@ -11,7 +11,7 @@
   <link rel="preload" href="fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/playfair-display-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="images/site/food-drinks-photography-1600.webp" as="image" fetchpriority="high">
-  <link rel="stylesheet" href="css/style.css?v=20261104f">
+  <link rel="stylesheet" href="css/style.css?v=20261208a">
 </head>
 <body>
 
@@ -75,7 +75,16 @@
 
   <section class="section">
     <div class="container">
-      <div class="order-status" id="order-status" aria-live="polite"></div>
+      <!-- Placeholder the same size as the real status (js/order.js), so the page doesn't jump when it arrives. -->
+      <div class="order-status" id="order-status" aria-live="polite">
+        <div class="order-status-main">
+          <span class="order-status-dot"></span>
+          <div>
+            <strong>Online ordering</strong>
+            <span>Checking today's hours &middot; Pickup at 2266 Wilton Drive &middot; Delivery to 33305 &middot; Ready in about 25 min</span>
+          </div>
+        </div>
+      </div>
 
       <!-- HAPPY HOUR (from the Square site's Happy Hour Menu page) -->
       <div class="happy-hour" id="happy-hour">
@@ -610,7 +619,7 @@
     <a href="contact.html#reserve" class="cta-reserve">Reserve A Table</a>
   </div>
   <script src="js/main.js?v=20260925"></script>
-  <script src="js/order.js?v=20260928"></script>
+  <script src="js/order.js?v=20261208"></script>
   <script src="js/chat.js?v=20261016b"></script>
 </body>
 </html>

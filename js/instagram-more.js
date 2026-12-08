@@ -1,4 +1,4 @@
-/* Gallery Instagram feed paging: shows the first 20 posts, then 8 more each time
+/* Gallery Instagram feed paging: shows the first posts, then more each time
  * "See More Posts" is clicked (counts come from data-ig-first / data-ig-step).
  *
  * The Elfsight widget loads posts in batches of its own size (9), so this script

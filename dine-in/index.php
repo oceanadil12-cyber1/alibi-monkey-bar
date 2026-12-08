@@ -76,7 +76,7 @@ if ($menuData && !empty($menuData['categories']) && !empty($menuData['items'])) 
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Dine-In — Table <?= $table ?> | Alibi Monkey Bar</title>
   <meta name="robots" content="noindex, nofollow">
   <meta name="theme-color" content="#0A0A0A">
@@ -84,8 +84,8 @@ if ($menuData && !empty($menuData['categories']) && !empty($menuData['items'])) 
   <link rel="apple-touch-icon" href="<?= $base ?>images/apple-touch-icon.png">
   <link rel="preload" href="<?= $base ?>fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="<?= $base ?>fonts/playfair-display-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="<?= $base ?>css/style.css?v=20261104f">
-  <link rel="stylesheet" href="<?= $base ?>dine-in/assets/dine-in.css?v=10">
+  <link rel="stylesheet" href="<?= $base ?>css/style.css?v=20261208a">
+  <link rel="stylesheet" href="<?= $base ?>dine-in/assets/dine-in.css?v=11">
 </head>
 <body>
 

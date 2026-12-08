@@ -735,6 +735,8 @@
       state.menu = await loadMenu();
     } catch (e) {
       root.innerHTML = `<p class="order-loading">Our online menu is temporarily unavailable. Please call ${esc('(954) 565-2526')} to order.</p>`;
+      const status = document.getElementById('order-status');
+      if (status) status.innerHTML = ''; // drop the "Checking today's hours" placeholder
       return;
     }
     state.cart = loadCart();
