@@ -55,6 +55,7 @@ Open an account to change its name or role, reset its password, switch it off or
 delete it. Each of those signs that person out at once. **Only admins change
 passwords**, their own included: Staff and Kitchen users ask an admin to reset theirs.
 Typing the address of an admin-only page as Staff shows "Only admins can open this".
+**AI keys** opens for the owner, Admin and Software Team accounts only.
 The owner account (**admin** + the team
 password) always works and isn't listed, so nobody can be locked out. Accounts are
 in the `admin_users` table (passwords as hashes); the code is `api/team-users.php`.
@@ -75,6 +76,7 @@ The old address `api/chats.php` still works: it forwards to the new panel.
 | **Conversations** | Every chat guests had with the assistant. Returning guests and reservation requests are flagged. Flag a chat for follow-up and add a note. |
 | **Insights** | *Chat assistant:* what guests ask about, which foods and shows interest them, when they chat, private-party demand, and the questions the assistant couldn't answer. *Orders:* sales, average order, busiest days and times, best sellers. |
 | **Knowledge** | Edit what the chat assistant knows about the bar (`data/chatbot-knowledge.md`). Each save keeps the previous text, so a mistake is one click to undo. The page also lists recent questions the assistant couldn't answer. |
+| **AI keys** | The API keys the chat answers with (owner, Admin and Software Team only): up to 20 keys from any provider (OpenAI, Claude, Gemini, Groq, Mistral, OpenRouter and more), each with its model, on/off and an optional token limit that turns it off by itself until the next day or month. The chat shares the keys or uses them in order and moves to the next when one runs out. See [AI-KEYS.md](AI-KEYS.md). |
 | **Chat settings** | How the chat looks and behaves on the website: switch it on or off, the floating button (right, left or hidden) and its text, whether it opens by itself (on computers, with a greeting bubble on phones), the title, welcome message and logo, the name/email/phone form before a chat (required, optional or off), up to six suggested questions, the team phone and hours, and the notice and privacy link under the chat box. A live preview shows the result as you type; the website shows it within a minute of saving. "Chat built by SEOBERG" always shows. |
 | **Events** | The weekly lineup and one-night specials. See [below](#events-adding-and-publishing). |
 | **Menu & food** | Turn items on and off, change prices, make an item pickup-only or delivery-only, add a delivery surcharge or longer prep time, edit descriptions and options, and add your own dishes. Changes are live as soon as you save. |
@@ -174,6 +176,7 @@ into the website itself.
 | Earlier chat knowledge | `api/data/knowledge-history/` |
 | Gift cards and their history (issued, activated, redeemed, emailed) | `gift_cards` and `gift_card_activity` tables |
 | Menu overrides, store settings, Happy Hour, KDS settings, chat settings | `settings` table |
+| The chat's AI keys (encrypted) and their token counts | `chat_ai_keys` table; the encryption secret in `api/data/.ai-keys-secret` |
 | Gift card designs and amounts | `settings` table (`gift-cards`); pictures in `images/giftcards/` |
 | Pictures buyers upload for their own card design | `api/data/gift-card-photos/` |
 | The chat logo, if one was uploaded | `images/chat/` |

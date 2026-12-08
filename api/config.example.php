@@ -108,6 +108,11 @@ return [
     // Days of chat history the admin's chat pages look back over.
     'chat_log_days'     => 120,
 
+    // Keys added in Admin → AI keys are stored encrypted. Leave this empty and a
+    // random secret is made in api/data/.ai-keys-secret (back it up with api/data/).
+    // Set a long random text here only to read the same saved keys on two servers.
+    'ai_keys_secret'    => '',
+
     // =====================================================================
     // 4. SQUARE (only for card payments or a live Square menu; not needed for
     //    cash on delivery). From https://developer.squareup.com → your app.

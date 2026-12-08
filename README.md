@@ -440,7 +440,14 @@ behaviour are set in Admin → **Chat settings**.
 - The system prompt is assembled on every request. Core rules and FAQ are
   always included. The weekly lineup, drinks and food menu are added only when
   relevant (keyword matching), keeping token usage low (1,700-4,000 tokens).
-- **AI providers** (configured in `api/config.php`):
+- **AI keys** (Admin → **AI keys**, see [docs/AI-KEYS.md](docs/AI-KEYS.md)): up to 20
+  keys from any provider (OpenAI, Anthropic, Gemini, Groq, Mistral, DeepSeek, xAI,
+  OpenRouter, Together, Fireworks, Cerebras, Cohere and any OpenAI-compatible API),
+  each with a model loaded from the provider, stored encrypted. The chat takes turns
+  over them or uses them in order; a key that runs out, is rate-limited or refused is
+  paused or switched off by itself and the next one answers. Optional token limits
+  per day, month or in total turn a key off until the next period.
+- **Backup in `api/config.php`** (used when no key above can answer, or when there are none):
   - **Free:** Groq, Gemini, Mistral (rate-limited free tiers)
   - **Local:** Ollama (for development and testing)
   - **Paid:** Claude (Anthropic API, needs PHP 8.1+ and Composer)
@@ -493,6 +500,7 @@ on phones, tablets and foldables too, and every setting has an **(i)** help tip
 | **Conversations** | Every chat with the assistant, with returning-guest and reservation-request flags, a follow-up flag and notes, and a spreadsheet export |
 | **Insights** | What guests ask and order in the chat, and how orders are going (sales, busiest times, best sellers) |
 | **Knowledge** | Edit what the chat assistant knows (`data/chatbot-knowledge.md`), with one-click restore of earlier versions |
+| **AI keys** | The chat's API keys from any provider, with models, on/off, token limits, test, and automatic failover (Admin and Software Team only) |
 | **Chat settings** | The chat's look and behaviour: on/off, button, auto-open, welcome text, the details form, suggested questions, with a live preview |
 | **Events** | Add weekly or one-night events with a poster (a size guide and cropping editor), host, description and tags, then publish them to the Events page and the home page slider |
 | **Performers** | The performer profiles shown on the website |
@@ -585,6 +593,7 @@ alibi-monkey-bar/
 │   ├── seo-site.php       (private) Renders pages with the published SEO data; builds the blog
 │   ├── seo-lib.php        (private) SEO data: drafts, publishing, revisions, checks, schema, tracking
 │   ├── chat.php           POST — AI chat assistant endpoint
+│   ├── ai-keys.php        (private) The chat's AI keys: providers, encryption, pool, failover
 │   ├── chat-claude.php    Claude (Anthropic API) provider for the chat
 │   ├── chat-order.php     add_to_order tool: match dishes to live menu, build cart
 │   ├── chat-cards.php     Show/package cards and follow-up suggestions
@@ -724,6 +733,7 @@ where the pages link to it, so visitors get the new version (see
 | --- | --- |
 | **This README** | understand the whole project: scope, features, screenshots, architecture |
 | [docs/SEO-PANEL.md](docs/SEO-PANEL.md) | use or extend the SEO & Marketing panel and the blog |
+| [docs/AI-KEYS.md](docs/AI-KEYS.md) | add, share and manage the chat assistant's AI keys |
 | [docs/ADMIN.md](docs/ADMIN.md) | use or extend the admin panel: orders, gift cards, QR codes, team accounts, events and posters, menu, settings |
 | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | understand how the site is built, page by page and script by script |
 | [docs/CONTENT-GUIDE.md](docs/CONTENT-GUIDE.md) | change events, dancers, photos, text, hours or the menu |
