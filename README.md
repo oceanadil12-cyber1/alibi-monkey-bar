@@ -2,10 +2,10 @@
 
 The official website and web application for **Georgie's Alibi Monkey Bar**, a
 restaurant, bar and entertainment venue at 2266 Wilton Drive, Wilton Manors,
-FL 33305 (phone (954) 565-2526). Live at **<https://alibiwiltonmanors.com>**.
+FL 33305 (phone (954) 565-2526). Live at **<https://alibiwiltonmanor.com>**.
 
 It is a fast, hand-built site: plain HTML, CSS and JavaScript, with no build
-step and no framework. A small PHP + MySQL backend powers six connected systems:
+step and no framework. A small PHP + MySQL backend powers seven connected systems:
 
 1. **Website & online ordering:** a live Square menu, cart, pickup or delivery,
    tips and card payment (or cash on delivery until Square payments are set up).
@@ -19,7 +19,12 @@ step and no framework. A small PHP + MySQL backend powers six connected systems:
    table, takeaway, delivery, staff) for the kitchen, at `/kds/`.
 6. **Admin panel:** a web app at `/admin/` where the team runs everything
    without touching code. It has team accounts with roles (Admin, Staff,
-   Kitchen) and a full activity log.
+   Kitchen, Software Team, Marketing) and a full activity log.
+7. **SEO & Marketing panel:** a web app at `/seo/` where Marketing and the
+   Software Team manage every page's SEO (meta tags, slugs, headings, schema),
+   the blog at `/blog/`, tracking codes (GA4, GTM, Meta, TikTok, LinkedIn…) and
+   custom code, with draft → preview → publish and full version history. See
+   [docs/SEO-PANEL.md](docs/SEO-PANEL.md).
 
 Every page is built for phones, tablets and desktops, including foldables
 (Galaxy Z Fold cover and inner screens), flip phones (Galaxy Z Flip, Motorola
@@ -280,6 +285,9 @@ host (cPanel or similar), create `api/config.php`, and turn on HTTPS.
 | Table ordering | `/dine-in/table/N` | Guests at table N order or call a server (see [TOS](#table-ordering-system-tos)) |
 | Kitchen display | `/kds/` | Live order board for the kitchen (see [KDS](#kitchen-display-system-kds)) |
 | Admin panel | `/admin/` | The team's back office (see [Admin panel](#admin-panel)) |
+| Blog | `/blog/`, `/blog/{slug}` | Posts written in the SEO panel; the "Blog" menu link appears once a post is published |
+| SEO & Marketing panel | `/seo/` | SEO, blog, tracking and custom code (see [docs/SEO-PANEL.md](docs/SEO-PANEL.md)) |
+| Sitemap, robots | `/sitemap.xml`, `/robots.txt` | Built automatically from the pages and published posts |
 
 ---
 
@@ -508,11 +516,13 @@ the chat history page, forwards to the panel, so existing bookmarks keep working
 Each person gets their own **username and password** (Admin → Team accounts), so
 the Activity log shows exactly who did what.
 
-| Role | Admin panel | Kitchen display | Activity log, Team accounts, Change password |
-| --- | --- | --- | --- |
-| **Admin** | Yes | Yes | Yes |
-| **Staff** | Yes | Yes | No (hidden, and refused if the address is typed in) |
-| **Kitchen** | No (refused at sign-in) | Yes | No |
+| Role | Admin panel | Kitchen display | SEO panel (`/seo/`) | Activity log, Team accounts, Change password |
+| --- | --- | --- | --- | --- |
+| **Admin** | Yes | Yes | Yes, everything | Yes |
+| **Staff** | Yes | Yes | No | No (hidden, and refused if the address is typed in) |
+| **Kitchen** | No (refused at sign-in) | Yes | No | No |
+| **Software Team** | Yes | Yes | Yes, including technical settings and publishing code | No |
+| **Marketing** | No (sent to `/seo/`) | No | Yes; custom code is saved for the Software Team to publish | No |
 
 - **Only admins** create, edit, delete or switch off accounts and change
   passwords, including Staff and Kitchen passwords.
@@ -538,7 +548,10 @@ alibi-monkey-bar/
 │                          plus one file per section in pages/
 ├── dine-in/               Table Ordering System: index.php (/dine-in/table/N) and assets/
 ├── kds/                   Kitchen Display System: index.php, api.php and assets/
+├── seo/                   SEO & Marketing panel (see docs/SEO-PANEL.md): index.php, inc/ (core,
+│                          api, preview, one file per section in pages/), assets/ seo.css, seo.js
 ├── css/style.css          All styling, including icons (inline SVG)
+├── css/blog.css           Blog list and post styles (loaded on /blog/ only)
 ├── js/                    Page scripts (no libraries)
 │   ├── main.js            Shared: header, mobile nav, hero slider, lazy load, forms
 │   ├── order.js           Ordering flow: menu, cart, checkout, payment
@@ -568,6 +581,9 @@ alibi-monkey-bar/
 │   ├── waiter-call.php    POST — "Call the Waiter" from the TOS
 │   ├── kds.php            Kitchen display data and actions
 │   ├── team-users.php     Team accounts, roles, sign-in and sessions
+│   ├── seo-render.php     Every page, /blog/, sitemap.xml and robots.txt pass through here
+│   ├── seo-site.php       (private) Renders pages with the published SEO data; builds the blog
+│   ├── seo-lib.php        (private) SEO data: drafts, publishing, revisions, checks, schema, tracking
 │   ├── chat.php           POST — AI chat assistant endpoint
 │   ├── chat-claude.php    Claude (Anthropic API) provider for the chat
 │   ├── chat-order.php     add_to_order tool: match dishes to live menu, build cart
@@ -580,10 +596,12 @@ alibi-monkey-bar/
 │   ├── contact.php        POST — contact and reservation forms
 │   ├── subscribe.php      POST — newsletter sign-up (database + Square Customers)
 │   ├── cache/             Auto-created: menu cache, rate-limit counters
-│   └── data/              Auto-created: sign-in sessions, admin working files, unsaved/ backup
+│   └── data/              Auto-created: sign-in sessions, admin working files, unsaved/ backup,
+│                          seo/live.json (the published SEO snapshot)
 ├── docs/                  Developer documentation
 │   ├── screenshots/       README screenshots: website/, tos/, kds/, admin/
 │   ├── ADMIN.md           Admin panel guide
+│   ├── SEO-PANEL.md       SEO & Marketing panel and blog
 │   ├── ARCHITECTURE.md    How the site is built
 │   ├── CONTENT-GUIDE.md   How to change events, dancers, photos, text, hours, menu
 │   ├── API.md             PHP endpoint reference
@@ -705,6 +723,7 @@ where the pages link to it, so visitors get the new version (see
 | Document | Read it when you want to... |
 | --- | --- |
 | **This README** | understand the whole project: scope, features, screenshots, architecture |
+| [docs/SEO-PANEL.md](docs/SEO-PANEL.md) | use or extend the SEO & Marketing panel and the blog |
 | [docs/ADMIN.md](docs/ADMIN.md) | use or extend the admin panel: orders, gift cards, QR codes, team accounts, events and posters, menu, settings |
 | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | understand how the site is built, page by page and script by script |
 | [docs/CONTENT-GUIDE.md](docs/CONTENT-GUIDE.md) | change events, dancers, photos, text, hours or the menu |

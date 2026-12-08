@@ -552,6 +552,16 @@ const ADMIN_ACTIONS = [
     'user.disable'       => ['Team account switched off', 'warn'],
     'user.enable'        => ['Team account switched on', 'good'],
     'user.delete'        => ['Team account deleted', 'crit'],
+    'seo.save'           => ['SEO draft saved', 'muted'],
+    'seo.publish'        => ['SEO change published', 'good'],
+    'seo.unpublish'      => ['Taken off the website (SEO panel)', 'warn'],
+    'seo.discard'        => ['SEO draft thrown away', 'muted'],
+    'seo.restore'        => ['Earlier SEO version restored', 'gold'],
+    'seo.delete'         => ['Deleted in the SEO panel', 'crit'],
+    'seo.upload'         => ['Image uploaded (SEO panel)', 'muted'],
+    'seo.settings'       => ['SEO technical settings changed', 'warn'],
+    'seo.login'          => ['SEO panel signed in', 'muted'],
+    'seo.login.failed'   => ['SEO panel wrong password', 'crit'],
 ];
 
 function admin_action_label(string $code): array
@@ -590,7 +600,7 @@ function admin_log(string $action, string $detail = '', array $changes = [], ?st
 // ---------- email alerts for changes ----------
 
 /** Sign-ins and sign-outs (and refused password changes): emailed only when 'signins' is on. */
-const ALERT_SIGNIN_ACTIONS = ['login', 'login.failed', 'logout', 'kds.login', 'kds.login.failed', 'password.change.failed'];
+const ALERT_SIGNIN_ACTIONS = ['login', 'login.failed', 'logout', 'kds.login', 'kds.login.failed', 'password.change.failed', 'seo.login', 'seo.login.failed'];
 /** Kitchen and floor work that happens all day (orders already email on their own): only when 'kitchen' is on. */
 const ALERT_KITCHEN_ACTIONS = ['kds.start', 'kds.complete', 'kds.recall', 'waiter.call', 'waiter.resolve', 'order.dine-in', 'order.takeaway', 'order.delivery'];
 
@@ -617,6 +627,7 @@ function alert_recipient(array $s): string
 function alert_wanted(string $action, array $s): bool
 {
     if (empty($s['enabled'])) return false;
+    if (in_array($action, ['seo.save', 'seo.upload', 'seo.discard'], true)) return false; // drafts: only publishing is worth an email
     if (in_array($action, ALERT_SIGNIN_ACTIONS, true)) return !empty($s['signins']);
     if (in_array($action, ALERT_KITCHEN_ACTIONS, true)) return !empty($s['kitchen']);
     return true;
@@ -635,7 +646,7 @@ function change_alert(string $action, string $detail, array $changes = [], ?arra
     if ($to === '') return false;
 
     [$label] = admin_action_label($action);
-    $where = defined('KDS') ? 'Kitchen display' : (defined('ADMIN') ? 'Admin panel' : 'Website');
+    $where = defined('KDS') ? 'Kitchen display' : (defined('SEO_PANEL') ? 'SEO & Marketing panel' : (defined('ADMIN') ? 'Admin panel' : 'Website'));
     $first = $changes ? $changes[0] . (count($changes) > 1 ? ' (+' . (count($changes) - 1) . ' more)' : '') : $detail;
     $subject = 'Alibi alert: ' . $label . ($first !== '' ? ' — ' . $first : '');
     if (mb_strlen($subject) > 140) $subject = mb_substr($subject, 0, 137) . '…';

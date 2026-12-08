@@ -43,8 +43,8 @@ function admin_session_start(): void
 /** Is this browser signed in? A real click ($touch) keeps the session alive; the background badge refresh doesn't. */
 function admin_signed_in(bool $touch = true): bool
 {
-    // Idle too long, or the password, role or account changed since: sign in again. Kitchen accounts only open /kds/.
-    if (!team_session_valid('admin', ADMIN_IDLE_SECONDS, ['admin', 'staff'])) return false;
+    // Idle too long, or the password, role or account changed since: sign in again. Kitchen accounts only open /kds/, Marketing only /seo/.
+    if (!team_session_valid('admin', ADMIN_IDLE_SECONDS, ['admin', 'staff', 'developer'])) return false;
     if ($touch) $_SESSION['admin_seen'] = time();
     return true;
 }
@@ -87,6 +87,9 @@ function admin_login(): void
         } elseif (($who = team_check_login($username, $_POST['password'])) && $who['role'] === 'kitchen') {
             admin_log('login.failed', 'kitchen account: kitchen display only', [], $who['username']);
             $error = 'This account opens the kitchen display only.';
+        } elseif ($who && $who['role'] === 'marketing') {
+            admin_log('login.failed', 'marketing account: SEO panel only', [], $who['username']);
+            $error = 'This account opens the SEO & Marketing panel only: ' . SITE_BASE . 'seo/';
         } elseif ($who) {
             session_regenerate_id(true);
             team_session_start_as('admin', $who);

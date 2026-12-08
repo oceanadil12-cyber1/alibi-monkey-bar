@@ -143,6 +143,11 @@ function db_add_missing_columns(PDO $pdo): void
             if ((int) $has->fetchColumn() === 0) $pdo->exec("ALTER TABLE `$table` ADD COLUMN `$column` $definition");
         }
     }
+    // Roles added later (the SEO & Marketing panel's Software Team and Marketing accounts).
+    $type = (string) $pdo->query("SELECT COLUMN_TYPE FROM information_schema.COLUMNS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'admin_users' AND COLUMN_NAME = 'role'")->fetchColumn();
+    if ($type !== '' && strpos($type, 'marketing') === false) {
+        $pdo->exec("ALTER TABLE admin_users MODIFY role ENUM('admin','staff','kitchen','developer','marketing') NOT NULL DEFAULT 'staff'");
+    }
 }
 
 /** A DATETIME from the database as ISO 8601 with the offset (what browsers parse reliably); null stays null. */

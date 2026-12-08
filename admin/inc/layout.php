@@ -109,6 +109,7 @@ function admin_render(string $title, string $bodyHtml, string $active = '', arra
         .     '<p class="side-who">' . icon('lock', 14) . '<span>Signed in as <b>' . h((string) ($_SESSION['admin_user'] ?? TEAM_OWNER)) . '</b>'
         .       (($_SESSION['admin_name'] ?? '') !== '' && ($_SESSION['admin_user'] ?? '') !== TEAM_OWNER ? '<small>' . h((string) $_SESSION['admin_name']) . '</small>' : '') . '</span></p>'
         .     '<a class="nav-link" href="' . h(SITE_BASE) . 'kds/" target="_blank" rel="noopener">' . icon('clock', 18) . '<span>Kitchen Display</span></a>'
+        .     (in_array($_SESSION['admin_role'] ?? '', ['admin', 'developer'], true) ? '<a class="nav-link" href="' . h(SITE_BASE) . 'seo/" target="_blank" rel="noopener">' . icon('chart', 18) . '<span>SEO &amp; Marketing</span></a>' : '')
         .     '<a class="nav-link" href="' . h(SITE_BASE) . '" target="_blank" rel="noopener">' . icon('external', 18) . '<span>View website</span></a>'
         .     form_open(admin_url(), 'signout') . '<input type="hidden" name="logout" value="1">'
         .       '<button class="nav-link" type="submit">' . icon('logout', 18) . '<span>Sign out</span></button></form>'

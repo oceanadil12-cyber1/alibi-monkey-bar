@@ -43,15 +43,26 @@ ErrorDocument 404 /404.html
     # Git data and developer docs, in case they get uploaded by mistake: not found.
     RewriteRule ^(\.git|docs)(/|$) 404.php [L]
 
+    # SEO & Marketing panel (/seo/): every page goes through api/seo-render.php, which adds
+    # what the panel published (titles, descriptions, social tags, headings, schema,
+    # tracking codes, custom code). It sends the page's own file if anything goes wrong.
+    RewriteRule ^(sitemap\.xml|robots\.txt)$ api/seo-render.php?seo_special=$1 [L,QSA]
+    RewriteRule ^blog/?$ api/seo-render.php?seo_blog= [L,QSA]
+    RewriteRule ^blog/([a-z0-9-]+)/?$ api/seo-render.php?seo_blog=$1 [L,QSA]
+    RewriteRule ^$ api/seo-render.php?seo_page=index.html [L,QSA]
+    RewriteCond %{REQUEST_FILENAME} -f
+    RewriteRule ^([a-z0-9-]+\.html)$ api/seo-render.php?seo_page=$1 [L,QSA]
+
     RewriteCond %{REQUEST_FILENAME} !-f
     RewriteCond %{REQUEST_FILENAME} !-d
     RewriteCond %{REQUEST_FILENAME}.html -f
     RewriteRule ^(.+?)/?$ $1.html [L]
 
-    # Any other address that doesn't exist: the branded 404 page.
+    # Any other address that doesn't exist: a page's new address or a redirect saved in
+    # the SEO panel, else the branded 404 page.
     RewriteCond %{REQUEST_FILENAME} !-f
     RewriteCond %{REQUEST_FILENAME} !-d
-    RewriteRule ^ 404.php [L]
+    RewriteRule ^ api/seo-render.php?seo_path=1 [L,QSA]
 </IfModule>
 
 # ---------- File types ----------

@@ -20,12 +20,12 @@ function admin_page_users(): void
 
 function team_role_badge(string $role): string
 {
-    return badge(TEAM_ROLES[$role][0] ?? $role, ['admin' => 'gold', 'staff' => 'info', 'kitchen' => 'warn'][$role] ?? 'muted');
+    return badge(TEAM_ROLES[$role][0] ?? $role, ['admin' => 'gold', 'staff' => 'info', 'kitchen' => 'warn', 'developer' => 'good', 'marketing' => 'crit'][$role] ?? 'muted');
 }
 
-const TEAM_ROLE_ICONS = ['admin' => 'lock', 'staff' => 'users', 'kitchen' => 'clock'];
+const TEAM_ROLE_ICONS = ['admin' => 'lock', 'staff' => 'users', 'kitchen' => 'clock', 'developer' => 'sliders', 'marketing' => 'chart'];
 
-/** The role picker: three cards, each saying what that role can open. */
+/** The role picker: one card per role, each saying what that role can open. */
 function team_role_select(string $current): string
 {
     $out = '<div class="role-pick" role="radiogroup" aria-label="Role">';
@@ -190,7 +190,8 @@ function admin_user_detail(int $id): void
 function admin_users_list(): void
 {
     $users = team_users_all();
-    $count = ['admin' => 1, 'staff' => 0, 'kitchen' => 0]; // the owner is an admin
+    $count = array_fill_keys(array_keys(TEAM_ROLES), 0);
+    $count['admin'] = 1; // the owner is an admin
     foreach ($users as $u) if ((int) $u['active']) $count[$u['role']] = ($count[$u['role']] ?? 0) + 1;
     $min = TEAM_USER_PASSWORD_MIN;
 

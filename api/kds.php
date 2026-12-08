@@ -39,7 +39,7 @@ session_start();
 function kds_signed_in(): bool
 {
     // Same rules as kds/index.php: idle 12 hours, or the password, role or account changed since.
-    if (!team_session_valid('kds', 43200, array_keys(TEAM_ROLES))) return false;
+    if (!team_session_valid('kds', 43200, ['admin', 'staff', 'kitchen', 'developer'])) return false;
     $_SESSION['kds_seen'] = time();
     return true;
 }

@@ -11,8 +11,9 @@
  *                                          its own password and role.
  *
  * Roles: admin (everything, including the activity log, team accounts and every
- * password), staff (the admin panel without those, and the kitchen display) and kitchen
- * (kitchen display only). Only admins change passwords, their own included; others ask one.
+ * password), staff (the admin panel without those, and the kitchen display), kitchen
+ * (kitchen display only), developer (the Software Team: the SEO & Marketing panel with
+ * its technical settings, plus what staff open) and marketing (the SEO panel only). Only admins change passwords, their own included; others ask one.
  * The admin-only sections are ADMIN_ONLY_PAGES in admin/inc/bootstrap.php.
  */
 require_once __DIR__ . '/lib.php';
@@ -20,9 +21,11 @@ require_once __DIR__ . '/db.php';
 
 const TEAM_OWNER = 'admin';
 const TEAM_ROLES = [
-    'admin'   => ['Admin',   'Everything, including the activity log, accounts and passwords'],
-    'staff'   => ['Staff',   'Admin panel and kitchen display, without the activity log, accounts or passwords'],
-    'kitchen' => ['Kitchen', 'Kitchen display only'],
+    'admin'     => ['Admin',         'Everything, including the activity log, accounts, passwords and the SEO panel'],
+    'staff'     => ['Staff',         'Admin panel and kitchen display, without the activity log, accounts or passwords'],
+    'kitchen'   => ['Kitchen',       'Kitchen display only'],
+    'developer' => ['Software Team', 'SEO & Marketing panel with its technical settings and custom code, plus the admin panel and kitchen display'],
+    'marketing' => ['Marketing',     'SEO & Marketing panel only: page SEO, headings, blog, tracking codes and schema'],
 ];
 const TEAM_USER_PASSWORD_MIN = 10;
 
@@ -123,5 +126,5 @@ function team_session_valid(string $p, int $idleSeconds, array $roles): bool
 /** The username of whoever is signed in on this request ('' for guests on the website). */
 function team_actor(): string
 {
-    return (string) ($_SESSION['admin_user'] ?? $_SESSION['kds_user'] ?? '');
+    return (string) ($_SESSION['admin_user'] ?? $_SESSION['kds_user'] ?? $_SESSION['seo_user'] ?? '');
 }

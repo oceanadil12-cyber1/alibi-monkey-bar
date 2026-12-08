@@ -5,7 +5,9 @@ How the Alibi Monkey Bar website is put together.
 ## Overview
 
 ```
-Browser ──► static pages (HTML/CSS/JS/images)          served as plain files
+Browser ──► pages (*.html, /, /blog/, sitemap.xml, robots.txt)
+   │         └─ api/seo-render.php: the page file + published SEO data (api/data/seo/live.json)
+   ├──► CSS/JS/images                                  served as plain files
    │
    ├──► api/menu.php ──► Square Online store feed      live menu (cached 15 min)
    │         └─ fallback: data/menu.json
@@ -16,6 +18,7 @@ Browser ──► static pages (HTML/CSS/JS/images)          served as plain fil
    │         └─ facts: data/chatbot-knowledge.md + events.html + menu.html + Square menu
    │
    ├──► admin/ (the team's panel, password) ──► MySQL, api/data/*, events.html, images/events/
+   ├──► seo/ (SEO & Marketing panel, team accounts) ──► MySQL seo_items/seo_revisions, images/blog/
    │
    ├──► Square Web Payments SDK (card field, loaded on the menu page)
    └──► Elfsight widgets (Google reviews, Instagram feed)
@@ -107,6 +110,18 @@ all read that markup) and saves poster pictures in `images/events/`. The panel
 has its own stylesheet and scripts in `admin/assets/` and is documented in
 [ADMIN.md](ADMIN.md).
 
+## SEO layer and blog (`seo/`, `api/seo-*.php`)
+
+Page files stay as they are in the repository. `.htaccess` (and `.router.php`
+locally) sends every page request to `api/seo-render.php`, which reads the file
+and adds what the SEO & Marketing panel has published: meta title and
+description, robots, canonical, Open Graph/Twitter, JSON-LD schema, heading
+changes, tracking codes and custom code, plus the blog at `/blog/` (built with the
+template page's header and footer and `css/blog.css`), `sitemap.xml` and
+`robots.txt`. A changed slug 301-redirects the old address. If anything fails, the
+plain file is sent. The panel and its data model are documented in
+[SEO-PANEL.md](SEO-PANEL.md).
+
 ## Security
 
 - `api/.htaccess` blocks `config.php`, `lib.php`, `cache/` and `data/` from the web.
@@ -119,3 +134,6 @@ has its own stylesheet and scripts in `admin/assets/` and is documented in
 - The admin panel needs a password, checks a CSRF token on every save, escapes
   everything guests typed, and sends no-index, no-cache and
   Content-Security-Policy headers (details in [ADMIN.md](ADMIN.md#security)).
+- The SEO panel works the same way (own session, CSRF, CSP, no-index). Custom code
+  and HTML blocks can only be published by the Software Team or an admin, every
+  change is versioned, and Safe mode turns all custom code off at once.

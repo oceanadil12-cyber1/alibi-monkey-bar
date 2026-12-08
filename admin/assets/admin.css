@@ -808,7 +808,7 @@ ul.plain { margin: 0; padding-left: 18px; display: flex; flex-direction: column;
 .side-who .i { flex: none; }
 
 /* ---------- Team accounts (inc/pages/users.php) ---------- */
-.role-guide { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 18px 0 26px; }
+.role-guide { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin: 18px 0 26px; }
 .role-tile { display: flex; align-items: center; gap: 12px; padding: 14px 16px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--card); }
 .role-tile > span:nth-child(2) { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
 .role-tile b { font-size: 14px; }
@@ -818,6 +818,8 @@ ul.plain { margin: 0; padding-left: 18px; display: flex; flex-direction: column;
 .role-admin .role-ico, .member-avatar.role-admin { background: var(--gold-dim); color: var(--gold-light); }
 .role-staff .role-ico, .member-avatar.role-staff { background: var(--info-bg); color: var(--info); }
 .role-kitchen .role-ico, .member-avatar.role-kitchen { background: var(--warn-bg); color: var(--warn); }
+.role-developer .role-ico, .member-avatar.role-developer { background: var(--good-bg); color: var(--good); }
+.role-marketing .role-ico, .member-avatar.role-marketing { background: var(--crit-bg); color: var(--crit); }
 
 .team-h { display: flex; align-items: center; gap: 8px; margin: 0 0 12px; font-size: 16px; }
 .team-h .count { padding: 1px 9px; border-radius: 999px; background: var(--card-2); color: var(--muted); font-size: 12.5px; }
@@ -848,7 +850,7 @@ ul.plain { margin: 0; padding-left: 18px; display: flex; flex-direction: column;
 .with-prefix input { padding-left: 28px; }
 .team-add .bar { flex-wrap: wrap; margin-top: 0; }
 
-.role-pick { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.role-pick { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; }
 .role-opt { position: relative; cursor: pointer; }
 .role-opt input { position: absolute; opacity: 0; pointer-events: none; }
 .role-opt-body { height: 100%; display: flex; flex-direction: column; gap: 4px; padding: 14px; border: 1.5px solid var(--line); border-radius: 12px; background: var(--card-2); transition: border-color .15s, background .15s; }

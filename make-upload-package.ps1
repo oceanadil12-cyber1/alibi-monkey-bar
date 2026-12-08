@@ -11,7 +11,7 @@ $out  = Join-Path (Split-Path $repo -Parent) 'Alibi Website - For Developer'
 $zip  = Join-Path $out 'alibi-website-upload.zip'
 
 # What belongs on the web server: root pages + these folders.
-$folders = @('admin/', 'api/', 'css/', 'data/', 'dine-in/', 'fonts/', 'images/', 'js/', 'kds/')
+$folders = @('admin/', 'api/', 'css/', 'data/', 'dine-in/', 'fonts/', 'images/', 'js/', 'kds/', 'seo/')
 $rootFiles = '^(?:[^/]+\.html|404\.php|\.htaccess|robots\.txt)$'
 $never = '(^|/)(config\.php|site-settings\.php|\.config-[^/]*|Thumbs\.db|desktop\.ini|\.DS_Store)$|\.(bak|log|tmp)$|^api/(data|cache|vendor)/'
 
@@ -27,7 +27,8 @@ try {
     $critical = @('.htaccess', 'index.html', 'menu.html', 'events.html', '404.php', 'api/setup.sql', 'api/lib.php', 'api/db.php',
         'api/menu.php', 'api/checkout.php', 'api/contact.php', 'api/subscribe.php', 'api/chat.php', 'api/dine-in-order.php',
         'api/waiter-call.php', 'api/kds.php', 'api/happy-hour.php', 'api/chat-settings.php', 'admin/index.php', 'admin/inc/setup.php', 'kds/index.php',
-        'kds/api.php', 'dine-in/index.php', 'js/order.js', 'js/chat.js', 'js/main.js', 'data/menu.json')
+        'kds/api.php', 'dine-in/index.php', 'js/order.js', 'js/chat.js', 'js/main.js', 'data/menu.json',
+        'api/seo-render.php', 'api/seo-site.php', 'api/seo-lib.php', 'seo/index.php')
     foreach ($must in $critical) {
         if (-not ($files -contains $must)) { throw "$must is missing: the website needs it. Restore it before building the package." }
     }

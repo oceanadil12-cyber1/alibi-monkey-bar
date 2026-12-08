@@ -61,8 +61,8 @@ session_start();
 
 function kds_signed_in(): bool
 {
-    // Idle 12 hours, or the password, role or account changed since: sign in again. Every role may open the kitchen display.
-    if (!team_session_valid('kds', 43200, array_keys(TEAM_ROLES))) return false;
+    // Idle 12 hours, or the password, role or account changed since: sign in again. Every role but Marketing may open the kitchen display.
+    if (!team_session_valid('kds', 43200, ['admin', 'staff', 'kitchen', 'developer'])) return false;
     $_SESSION['kds_seen'] = time();
     return true;
 }
@@ -115,7 +115,9 @@ if (!kds_signed_in()) {
     if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['password']) && is_string($_POST['password'])) {
         if (rate_limited('kds-login', 10, 900)) {
             $error = 'Too many attempts. Please wait.';
-        } elseif ($who = team_check_login($username, $_POST['password'])) {
+        } elseif (($who = team_check_login($username, $_POST['password'])) && $who['role'] === 'marketing') {
+            $error = 'This account opens the SEO & Marketing panel only.';
+        } elseif ($who) {
             session_regenerate_id(true);
             team_session_start_as('kds', $who);
             admin_log('kds.login');

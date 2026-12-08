@@ -228,9 +228,43 @@ CREATE TABLE IF NOT EXISTS admin_users (
     username        VARCHAR(30)  NOT NULL,
     name            VARCHAR(80)  NOT NULL DEFAULT '',
     password_hash   VARCHAR(255) NOT NULL,
-    role            ENUM('admin','staff','kitchen') NOT NULL DEFAULT 'staff',
+    role            ENUM('admin','staff','kitchen','developer','marketing') NOT NULL DEFAULT 'staff',
     active          TINYINT(1)   NOT NULL DEFAULT 1,
     last_login      DATETIME     DEFAULT NULL,
     created_by      VARCHAR(30)  NOT NULL DEFAULT '',
     UNIQUE KEY uq_username (username)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- SEO & Marketing panel (/seo/): one row per website page, blog post, custom code snippet
+-- or settings group (kind + item_key). draft_json is what the team is working on,
+-- live_json what visitors get (NULL until first published). See api/seo-lib.php.
+CREATE TABLE IF NOT EXISTS seo_items (
+    id              INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    kind            VARCHAR(20)  NOT NULL,
+    item_key        VARCHAR(120) NOT NULL,
+    title           VARCHAR(255) NOT NULL DEFAULT '',
+    draft_json      MEDIUMTEXT   NOT NULL,
+    live_json       MEDIUMTEXT   DEFAULT NULL,
+    created_at      DATETIME     NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    updated_at      DATETIME     NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    updated_by      VARCHAR(30)  NOT NULL DEFAULT '',
+    published_at    DATETIME     DEFAULT NULL,
+    published_by    VARCHAR(30)  NOT NULL DEFAULT '',
+    deleted_at      DATETIME     DEFAULT NULL,
+    UNIQUE KEY uq_item (kind, item_key),
+    INDEX idx_kind (kind, deleted_at)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- Every save, publish and restore in the SEO panel, with the full version, so any
+-- earlier version can be previewed and put back.
+CREATE TABLE IF NOT EXISTS seo_revisions (
+    id              INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    item_id         INT UNSIGNED NOT NULL,
+    created_at      DATETIME     NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    action          VARCHAR(20)  NOT NULL,
+    username        VARCHAR(30)  NOT NULL DEFAULT '',
+    summary         VARCHAR(500) NOT NULL DEFAULT '',
+    data_json       MEDIUMTEXT   NOT NULL,
+    INDEX idx_item (item_id, id),
+    CONSTRAINT fk_seo_item FOREIGN KEY (item_id) REFERENCES seo_items(id) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
