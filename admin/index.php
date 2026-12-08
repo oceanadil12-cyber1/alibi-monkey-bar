@@ -90,5 +90,9 @@ if (in_array($page, ADMIN_ONLY_PAGES, true) && !admin_is_admin()) {
     admin_render(admin_section_label($page), page_head(admin_section_label($page))
         . empty_state('Only admins can open this', 'The activity log, team accounts and passwords are managed by the owner or an Admin account. Ask one of them if you need something changed, or if you\'ve forgotten your password.', 'lock'), $page);
 }
+if (in_array($page, ADMIN_TECH_PAGES, true) && !admin_is_tech()) {
+    admin_render(admin_section_label($page), page_head(admin_section_label($page))
+        . empty_state('Only admins and the Software Team can open this', 'The chat assistant\'s AI keys are managed by the owner, an Admin or the Software Team.', 'lock'), $page);
+}
 require __DIR__ . '/inc/pages/' . $page . '.php';
 call_user_func('admin_page_' . str_replace('-', '_', $page));

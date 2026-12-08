@@ -30,8 +30,11 @@ define('SITE_BASE', rtrim(dirname(rtrim(ADMIN_BASE, '/')), '/\\') . '/');
 /** Where each section lives: page name => file in admin/inc/pages/ (the whitelist for ?page=). */
 const ADMIN_PAGES = [
     'dashboard', 'orders', 'dine-in', 'table-qr', 'waiter-assistance', 'reservations', 'gift-cards', 'messages', 'subscribers',
-    'chats', 'insights', 'knowledge', 'chat-settings', 'events', 'performers', 'menu', 'happy-hour', 'settings', 'activity', 'users', 'password',
+    'chats', 'insights', 'knowledge', 'chat-settings', 'ai-keys', 'events', 'performers', 'menu', 'happy-hour', 'settings', 'activity', 'users', 'password',
 ];
 
 /** Sections only the owner and Admin accounts can open (hidden from Staff, refused if typed in). */
 const ADMIN_ONLY_PAGES = ['activity', 'users', 'password'];
+
+/** Sections for the owner, Admin and Software Team accounts only (the chat's AI keys): hidden from Staff. */
+const ADMIN_TECH_PAGES = ['ai-keys'];

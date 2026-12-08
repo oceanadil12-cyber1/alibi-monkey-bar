@@ -22,6 +22,7 @@ require_once __DIR__ . '/menu.php'; // load_menu()
 require_once __DIR__ . '/chat-order.php'; // the add_to_order tool
 require_once __DIR__ . '/chat-log.php';   // chat history (read in the admin: admin/?page=chats)
 require_once __DIR__ . '/chat-cards.php'; // show / package cards and follow-up suggestions
+require_once __DIR__ . '/ai-keys.php';    // the keys added in Admin → AI keys
 
 const CHAT_MAX_MESSAGES = 12;   // history sent to the AI (older turns are dropped)
 const CHAT_MAX_USER_CHARS = 600;
@@ -608,9 +609,10 @@ function chat_providers(): array
 }
 
 /**
- * Asks each AI in chat_providers() in turn until one answers, so a free limit
- * being reached or a busy service doesn't reach the guest. The usage returned
- * says which one answered.
+ * Asks the keys added in Admin → AI keys (api/ai-keys.php) one after another until one
+ * answers; then, when there are none or every one failed and the admin allows the
+ * backup, each AI in chat_providers() from config.php. A free limit being reached or a
+ * busy service never reaches the guest. The usage returned says which one answered.
  */
 function ask_ai(array $messages): array
 {
@@ -618,6 +620,32 @@ function ask_ai(array $messages): array
     $system = chat_system_prompt($topics);
     $tools = in_array('food', $topics, true) ? [ORDER_TOOL] : [];
     $messages = with_time_note($messages);
+
+    $pool = [];
+    $hasKeys = false;
+    $backup = true;
+    try {
+        $hasKeys = ai_keys_count() > 0;
+        if ($hasKeys) {
+            $pool = ai_pool_candidates();
+            $backup = ai_pool_settings()['config_backup'];
+        }
+    } catch (Throwable $e) {
+        error_log('chat.php: the AI keys could not be read: ' . $e->getMessage());
+    }
+    $lastError = null;
+    foreach ($pool as $key) {
+        try {
+            return ai_ask_key($key, $system, $messages, $tools);
+        } catch (Throwable $e) {
+            $lastError = $e;
+            error_log("chat.php: AI key \"$key[label]\" failed, trying the next one: " . $e->getMessage());
+        }
+    }
+    if ($hasKeys && !$backup) {
+        throw $lastError ?? new RuntimeException('No AI key can be used right now: every key in Admin → AI keys is off, paused or at its limit.');
+    }
+
     $order = chat_providers();
     foreach ($order as $i => $choice) {
         try {

@@ -55,6 +55,12 @@ function admin_is_admin(): bool
     return ($_SESSION['admin_role'] ?? '') === 'admin';
 }
 
+/** True for the owner, Admin and Software Team accounts: they may manage the chat's AI keys. */
+function admin_is_tech(): bool
+{
+    return in_array($_SESSION['admin_role'] ?? '', ['admin', 'developer'], true);
+}
+
 function admin_csrf(): string
 {
     if (empty($_SESSION['csrf'])) $_SESSION['csrf'] = bin2hex(random_bytes(16));

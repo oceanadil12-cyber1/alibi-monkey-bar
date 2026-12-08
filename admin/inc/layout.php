@@ -25,6 +25,7 @@ const ADMIN_NAV = [
         ['insights', 'Insights', 'chart'],
         ['knowledge', 'Knowledge', 'book'],
         ['chat-settings', 'Chat settings', 'sliders'],
+        ['ai-keys', 'AI keys', 'lock'],
     ]],
     ['Website', [
         ['events', 'Events', 'music'],
@@ -85,6 +86,7 @@ function admin_render(string $title, string $bodyHtml, string $active = '', arra
         $nav .= '<div class="nav-group"><p class="nav-label">' . h($group) . '</p>';
         foreach ($links as [$page, $label, $ico]) {
             if (in_array($page, ADMIN_ONLY_PAGES, true) && !admin_is_admin()) continue;
+            if (in_array($page, ADMIN_TECH_PAGES, true) && !admin_is_tech()) continue;
             $on = $page === $active;
             $badge = isset($counts[$page])
                 ? '<b class="nav-count" data-badge="' . h($page) . '"' . ($counts[$page] > 0 ? '' : ' hidden') . '>' . (int) $counts[$page] . '</b>'

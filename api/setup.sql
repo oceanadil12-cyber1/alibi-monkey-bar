@@ -268,3 +268,37 @@ CREATE TABLE IF NOT EXISTS seo_revisions (
     INDEX idx_item (item_id, id),
     CONSTRAINT fk_seo_item FOREIGN KEY (item_id) REFERENCES seo_items(id) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- AI keys for the chat assistant (Admin → AI keys). Several keys, from any provider, are
+-- shared or used in order so one running out never stops the chat. The key itself is
+-- stored encrypted (api/ai-keys.php); key_hint is its last four characters for the list.
+-- Tokens are counted per key for the current day or month (usage_period) and in total.
+CREATE TABLE IF NOT EXISTS chat_ai_keys (
+    id              INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    label           VARCHAR(60)  NOT NULL DEFAULT '',
+    provider        VARCHAR(30)  NOT NULL,
+    model           VARCHAR(160) NOT NULL DEFAULT '',
+    base_url        VARCHAR(255) NOT NULL DEFAULT '',
+    key_enc         TEXT         NOT NULL,
+    key_hint        VARCHAR(12)  NOT NULL DEFAULT '',
+    enabled         TINYINT(1)   NOT NULL DEFAULT 1,
+    sort_order      INT          NOT NULL DEFAULT 0,
+    token_limit     BIGINT UNSIGNED NOT NULL DEFAULT 0,
+    limit_period    VARCHAR(10)  NOT NULL DEFAULT 'day',
+    usage_period    VARCHAR(10)  NOT NULL DEFAULT '',
+    tokens_period   BIGINT UNSIGNED NOT NULL DEFAULT 0,
+    tokens_total    BIGINT UNSIGNED NOT NULL DEFAULT 0,
+    requests_total  INT UNSIGNED NOT NULL DEFAULT 0,
+    fails_total     INT UNSIGNED NOT NULL DEFAULT 0,
+    status          VARCHAR(20)  NOT NULL DEFAULT 'untested',
+    cooldown_until  DATETIME     DEFAULT NULL,
+    cooldown_reason VARCHAR(20)  NOT NULL DEFAULT '',
+    last_error      VARCHAR(500) NOT NULL DEFAULT '',
+    last_error_at   DATETIME     DEFAULT NULL,
+    last_used_at    DATETIME     DEFAULT NULL,
+    last_ok_at      DATETIME     DEFAULT NULL,
+    created_at      DATETIME     NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    updated_at      DATETIME     NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    created_by      VARCHAR(30)  NOT NULL DEFAULT '',
+    INDEX idx_order (enabled, sort_order)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
