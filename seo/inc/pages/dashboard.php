@@ -73,12 +73,6 @@ function seo_page_dashboard(): void
         . '<div>'
         . card('Waiting to be published', $waiting ? '<ul class="seo-mini" id="waiting">' . implode('', $waiting) . '</ul>' : '<p class="muted small" id="waiting">Everything saved is published.</p>')
         . card('Latest changes', $recent !== '' ? '<ul class="seo-mini">' . $recent . '</ul>' : '<p class="muted small">Nothing yet.</p>', '<a class="btn sm ghost" href="' . h(admin_url('history')) . '">All</a>')
-        . card('Useful links', '<ul class="seo-mini">'
-            . '<li><a href="https://search.google.com/search-console" target="_blank" rel="noopener">Google Search Console</a></li>'
-            . '<li><a href="https://analytics.google.com/" target="_blank" rel="noopener">Google Analytics</a></li>'
-            . '<li><a href="https://search.google.com/test/rich-results" target="_blank" rel="noopener">Rich Results Test</a></li>'
-            . '<li><a href="https://pagespeed.web.dev/" target="_blank" rel="noopener">PageSpeed Insights</a></li>'
-            . '<li><a href="' . h(SITE_BASE) . 'sitemap.xml" target="_blank" rel="noopener">Our sitemap.xml</a></li></ul>')
         . '</div></div>';
     seo_render('Dashboard', $body, 'dashboard');
 }
