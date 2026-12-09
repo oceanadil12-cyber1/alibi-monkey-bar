@@ -243,11 +243,11 @@ function seo_render(string $title, string $bodyHtml, string $active = ''): void
         .     flash_html() . $bodyHtml . '</main>'
         . '</div></div>'
         . '<div class="tip" id="tip" role="tooltip" hidden></div><div class="toasts" id="toasts" aria-live="polite"></div>'
-        . '<dialog class="seo-media" id="seo-media"><div class="seo-media-head"><b>Choose an image</b><span class="grow"></span>'
+        . ($active !== 'blog' ? '' : '<dialog class="seo-media" id="seo-media"><div class="seo-media-head"><b>Choose an image</b><span class="grow"></span>'
         .   '<label class="btn sm">' . icon('download', 15) . '<span>Upload new</span><input type="file" accept="image/jpeg,image/png,image/webp,image/gif" data-media-upload hidden></label>'
         .   '<button class="btn sm ghost" type="button" data-media-close>' . icon('x', 15) . '<span>Close</span></button></div>'
         .   '<input type="search" class="seo-media-search" placeholder="Search images" data-media-search>'
-        .   '<div class="seo-media-grid" data-media-grid><p class="muted">Loading…</p></div></dialog>'
+        .   '<div class="seo-media-grid" data-media-grid><p class="muted">Loading…</p></div></dialog>')
         . '<script src="' . seo_admin_asset('admin.js') . '" defer></script>'
         . '<script src="' . seo_asset('seo.js') . '" defer></script>'
         . '</body></html>';
@@ -312,13 +312,14 @@ function seo_select(string $name, string $label, array $options, string $value, 
 }
 
 /** An image: the address box, Upload / Choose buttons, and a thumbnail. */
-function seo_image_field(string $name, string $label, string $value, string $hint = '', string $placeholder = ''): string
+function seo_image_field(string $name, string $label, string $value, string $hint = '', string $placeholder = '', bool $library = false): string
 {
+    // $library: offer "Choose" (reuse a picture from the Images library). Blog posts only.
     $src = $value !== '' ? (preg_match('#^https?://#i', $value) ? $value : SITE_BASE . ltrim($value, '/')) : '';
     return '<div class="field wide seo-image" data-image-field><span>' . h($label) . '</span>'
         . '<div class="seo-image-row"><span class="seo-thumb" data-image-thumb>' . ($src !== '' ? '<img src="' . h($src) . '" alt="">' : icon('download', 20)) . '</span>'
         . '<div class="seo-image-ctl"><input type="text" name="' . h($name) . '" value="' . h($value) . '" maxlength="500" placeholder="' . h($placeholder !== '' ? $placeholder : 'images/blog/picture.webp or https://…') . '" data-image-input>'
-        . '<div class="btns"><button class="btn sm" type="button" data-image-choose>' . icon('search', 15) . '<span>Choose</span></button>'
+        . '<div class="btns">' . ($library ? '<button class="btn sm" type="button" data-image-choose>' . icon('search', 15) . '<span>Choose from library</span></button>' : '')
         . '<label class="btn sm">' . icon('download', 15) . '<span>Upload</span><input type="file" accept="image/jpeg,image/png,image/webp,image/gif" data-image-upload hidden></label>'
         . '<button class="btn sm ghost" type="button" data-image-clear>' . icon('x', 15) . '<span>Clear</span></button></div></div></div>'
         . ($hint !== '' ? '<small class="muted">' . $hint . '</small>' : '') . '</div>';

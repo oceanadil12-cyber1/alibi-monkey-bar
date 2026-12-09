@@ -79,7 +79,39 @@ function seo_api_upload(): void
     send_json(['ok' => true, 'url' => $url, 'src' => SITE_BASE . $url, 'width' => $w, 'height' => $h]);
 }
 
-/** Pictures on the site the team may pick: uploads first, then the site's own photos. */
+/**
+ * Every picture the blog posts use (featured, social and in-post images, drafts too):
+ * address => titles of the posts that use it.
+ */
+function seo_blog_image_uses(): array
+{
+    $uses = [];
+    foreach (seo_rows('blog') as $r) {
+        foreach ([$r['draft_json'], $r['live_json']] as $json) {
+            $b = seo_decode($json);
+            if (!$b) continue;
+            $title = trim((string) ($b['title'] ?? '')) ?: (string) $r['item_key'];
+            $srcs = [$b['featured_image'] ?? '', $b['og_image'] ?? ''];
+            foreach ((array) ($b['blocks'] ?? []) as $blk) {
+                if (is_array($blk) && ($blk['type'] ?? '') === 'image') $srcs[] = $blk['src'] ?? '';
+            }
+            foreach ($srcs as $s) {
+                $s = trim((string) $s);
+                if ($s === '') continue;
+                // The site's own full address counts as the same picture as its short path.
+                $s = preg_match('#^https?://#i', $s) ? $s : ltrim($s, '/');
+                if (SITE_BASE !== '' && SITE_BASE !== '/' && strpos($s, ltrim(SITE_BASE, '/')) === 0) $s = substr($s, strlen(ltrim(SITE_BASE, '/')));
+                $uses[$s][$title] = true;
+            }
+        }
+    }
+    return array_map('array_keys', $uses);
+}
+
+/**
+ * The image library: blog pictures first (uploads and every picture a post uses), then the
+ * site's own photos. Each: url, src, name, group, time, upload (may be deleted), posts.
+ */
 function seo_media_list(): array
 {
     $out = [];
@@ -87,16 +119,29 @@ function seo_media_list(): array
         foreach (glob(SEO_SITE_DIR . '/' . $pattern, GLOB_BRACE) ?: [] as $path) {
             $rel = ltrim(str_replace('\\', '/', substr($path, strlen(SEO_SITE_DIR))), '/');
             if (isset($out[$rel])) continue;
-            $out[$rel] = ['url' => $rel, 'src' => SITE_BASE . $rel, 'name' => basename($rel), 'group' => $group, 'time' => (int) @filemtime($path)];
+            $out[$rel] = ['url' => $rel, 'src' => SITE_BASE . $rel, 'name' => basename($rel), 'group' => $group, 'time' => (int) @filemtime($path),
+                'upload' => $group === 'Blog images', 'posts' => []];
         }
     };
-    $add(SEO_UPLOAD_DIR . '/*/*.{webp,jpg,jpeg,png,gif}', 'Uploads');
-    $add(SEO_UPLOAD_DIR . '/*.{webp,jpg,jpeg,png,gif}', 'Uploads');
+    $add(SEO_UPLOAD_DIR . '/*/*.{webp,jpg,jpeg,png,gif}', 'Blog images');
+    $add(SEO_UPLOAD_DIR . '/*.{webp,jpg,jpeg,png,gif}', 'Blog images');
     $add('images/site/*-1024.webp', 'Site photos');
     $add('images/*.webp', 'Site photos');
     $add('images/events/*.webp', 'Event posters');
+    foreach (seo_blog_image_uses() as $url => $posts) {
+        $url = (string) $url;
+        if (!isset($out[$url])) {
+            $web = (bool) preg_match('#^https?://#i', $url);
+            $path = SEO_SITE_DIR . '/' . $url;
+            if (!$web && (strpos($url, '..') !== false || !is_file($path) || !preg_match('/\.(webp|jpe?g|png|gif|avif|svg)$/i', $url))) continue;
+            $out[$url] = ['url' => $url, 'src' => $web ? $url : SITE_BASE . $url, 'name' => basename((string) (parse_url($url, PHP_URL_PATH) ?: $url)) ?: $url,
+                'group' => 'Blog images', 'time' => $web ? 0 : (int) @filemtime($path), 'upload' => false, 'posts' => []];
+        }
+        $out[$url]['group'] = 'Blog images';
+        $out[$url]['posts'] = $posts;
+    }
     $list = array_values($out);
-    usort($list, fn($a, $b) => [$a['group'] !== 'Uploads', -$a['time']] <=> [$b['group'] !== 'Uploads', -$b['time']]);
+    usort($list, fn($a, $b) => [$a['group'] !== 'Blog images', -$a['time']] <=> [$b['group'] !== 'Blog images', -$b['time']]);
     return array_slice($list, 0, 400);
 }
 

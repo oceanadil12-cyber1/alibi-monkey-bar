@@ -143,7 +143,7 @@
   const renderMedia = (q = '') => {
     const grid = $('[data-media-grid]', dialog);
     grid.innerHTML = '';
-    const list = (mediaCache || []).filter((m) => !q || m.url.toLowerCase().includes(q.toLowerCase()));
+    const list = (mediaCache || []).filter((m) => !q || (m.url + ' ' + (m.posts || []).join(' ')).toLowerCase().includes(q.toLowerCase()));
     if (!list.length) { grid.innerHTML = '<p class="muted">No images found.</p>'; return; }
     list.forEach((m) => {
       const b = document.createElement('button');
@@ -156,7 +156,8 @@
       label.textContent = m.name;
       const group = document.createElement('span');
       group.className = 'muted';
-      group.textContent = m.group;
+      group.textContent = m.posts && m.posts.length ? 'In: ' + m.posts.join(', ') : m.group;
+      b.title = m.url + (m.posts && m.posts.length ? '\nUsed in: ' + m.posts.join(', ') : '');
       b.append(img, label, group);
       b.addEventListener('click', () => { if (pickFor) pickFor(m.url); dialog.close(); });
       grid.append(b);
@@ -201,7 +202,7 @@
       thumb.innerHTML = '';
       if (input.value.trim()) { const img = new Image(); img.src = imgSrc(input.value.trim()); img.alt = ''; thumb.append(img); }
     });
-    $('[data-image-choose]', field).addEventListener('click', () => openMedia(set));
+    $('[data-image-choose]', field)?.addEventListener('click', () => openMedia(set)); // blog posts only
     $('[data-image-clear]', field).addEventListener('click', () => set(''));
     $('[data-image-upload]', field).addEventListener('change', (e) => {
       const f = e.target.files[0];
@@ -226,7 +227,8 @@
   }));
   $$('[data-tile-search]').forEach((s) => s.addEventListener('input', () => {
     const q = s.value.toLowerCase();
-    $$('[data-tiles] .seo-tile').forEach((t) => { t.hidden = q && !t.textContent.toLowerCase().includes(q); });
+    $$('[data-tiles] .seo-tile').forEach((t) => { t.hidden = q && !(t.textContent + ' ' + ($('.seo-tile-use', t)?.title || '')).toLowerCase().includes(q); });
+    $$('section[data-tiles]').forEach((sec) => { sec.hidden = !!q && !$$('.seo-tile', sec).some((t) => !t.hidden); });
   }));
   document.addEventListener('click', (e) => {
     const c = e.target.closest('[data-copy]');

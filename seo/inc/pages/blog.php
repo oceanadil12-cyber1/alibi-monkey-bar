@@ -289,7 +289,7 @@ function seo_blog_edit(string $key): void
         . seo_input('tags', 'Tags', $b['tags'], ['max' => 300, 'wide' => true, 'placeholder' => 'drag show, brunch, wilton manors', 'hint' => 'Separated by commas.'])
         . seo_textarea('excerpt', 'Short summary (excerpt)', $b['excerpt'], ['rows' => 2, 'max' => 400, 'wide' => true, 'len' => [70, 200], 'hint' => 'Shown on the blog list cards.']);
 
-    $image = seo_image_field('featured_image', 'Featured image', $b['featured_image'], 'Shown at the top of the post, on the blog list and when shared. Landscape, at least 1200 px wide.')
+    $image = seo_image_field('featured_image', 'Featured image', $b['featured_image'], 'Shown at the top of the post, on the blog list and when shared. Landscape, at least 1200 px wide.', '', true)
         . seo_input('image_alt', 'Image alt text', $b['image_alt'], ['max' => 300, 'wide' => true, 'len' => [10, 125], 'placeholder' => 'Describe the picture: "Drag queen performing on stage at Alibi Monkey Bar"']);
 
     // 2. Content
@@ -341,7 +341,7 @@ function seo_blog_edit(string $key): void
     $social = '<div class="seo-split"><div>'
         . seo_input('og_title', 'Social title', $b['og_title'], ['max' => 200, 'wide' => true, 'placeholder' => 'Blank = the post title'])
         . seo_textarea('og_description', 'Social description', $b['og_description'], ['rows' => 2, 'max' => 400, 'wide' => true, 'placeholder' => 'Blank = the meta description'])
-        . seo_image_field('og_image', 'Social image', $b['og_image'], 'Blank = the featured image. Best 1200 × 630.')
+        . seo_image_field('og_image', 'Social image', $b['og_image'], 'Blank = the featured image. Best 1200 × 630.', '', true)
         . '</div>' . seo_og_card(parse_url($siteUrl, PHP_URL_HOST) ?: 'alibiwiltonmanor.com', $b['og_title'] ?: ($b['title'] ?: 'Post title'), $b['og_description'] ?: ($b['meta_description'] ?: $b['excerpt']),
             $b['og_image'] ?: $b['featured_image'], ['#f-og_title', '#f-og_description', '[name="og_image"]']) . '</div>';
 
@@ -418,7 +418,7 @@ function seo_block_row(int $i, array $blk): string
                 . seo_input($n . '[cite]', 'Who said it', $v('cite'), ['max' => 200, 'id' => '']);
             break;
         case 'image':
-            $f = seo_image_field($n . '[src]', 'Image', $v('src'))
+            $f = seo_image_field($n . '[src]', 'Image', $v('src'), '', '', true)
                 . '<div class="form-grid">' . seo_input($n . '[alt]', 'Alt text (required)', $v('alt'), ['max' => 300, 'id' => '', 'placeholder' => 'What the picture shows'])
                 . seo_input($n . '[caption]', 'Caption', $v('caption'), ['max' => 300, 'id' => ''])
                 . seo_input($n . '[link]', 'Link (optional)', $v('link'), ['max' => 500, 'id' => '']) . '</div>';
