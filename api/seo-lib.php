@@ -825,6 +825,12 @@ function seo_json_problem(string $json): string
  */
 function seo_schema_clean(string $code): array
 {
+    [$json, $problem] = seo_schema_clean_raw($code);
+    return [$json, str_replace('The custom schema ', 'The schema code ', $problem)];
+}
+
+function seo_schema_clean_raw(string $code): array
+{
     $code = trim(preg_replace('/<!--.*?-->/s', '', str_replace("\r\n", "\n", $code)));
     if ($code === '') return ['', 'Paste the schema code first.'];
     if (stripos($code, '<script') !== false) {

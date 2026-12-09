@@ -217,7 +217,7 @@ function seo_page_schema(): void
         $label = $targets[$page] ?? $page;
         $when = (string) ($e['edited_at'] ?? $e['at'] ?? '');
         $whoBy = (string) ($e['edited_by'] ?? $e['by'] ?? '');
-        $rows .= '<tr class="' . ($on ? '' : 'is-off') . ($editing && $id === $editId ? ' is-editing' : '') . '">'
+        $rows .= '<tr class="' . ($on ? '' : 'is-off') .  ($editing && (string) $id === $editId ? ' is-editing' : '') . '">'
             . '<td><b>' . h(preg_replace('/ \(.*\)$/', '', $label)) . '</b><span class="cell-sub">' . h($page === 'all' ? 'every page' : ($page === 'blog' ? 'blog/' : $page)) . '</span></td>'
             . '<td>' . $typeBadges(seo_schema_types((string) $e['code']))
             . '<details class="schema-code"><summary>View code</summary><pre class="seo-pre">' . h((string) $e['code']) . '</pre></details></td>'

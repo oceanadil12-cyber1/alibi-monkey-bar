@@ -268,3 +268,9 @@ body.dv-on .seo-side > .card:not(.seo-sticky) { display: none; }
 .schema-code summary { margin-top: 4px; font-size: 12px; color: var(--muted); cursor: pointer; }
 .schema-code summary:hover { color: var(--text-2); }
 .schema-code .seo-pre { max-height: 260px; margin-bottom: 0; }
+@media (max-width: 720px) {
+  .schema-step { gap: 10px; }
+  .schema-step .tpl-n { display: none; }
+  .schema-step select { max-width: none; }
+  .schema-btns { margin-left: 0; }
+}
