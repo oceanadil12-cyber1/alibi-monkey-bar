@@ -20,6 +20,11 @@ textarea.code, .seo-pre { font-family: ui-monospace, 'Cascadia Mono', Consolas, 
 .seo-pre { margin: 6px 0 12px; padding: 12px; max-height: 340px; overflow: auto; border: 1px solid var(--line-soft); border-radius: 9px; background: var(--field); white-space: pre-wrap; word-break: break-all; color: var(--text-2); }
 .seo-quick { display: flex; flex-wrap: wrap; gap: 10px; margin: 6px 0 0; }
 .page-head .sub .badge { vertical-align: 1px; }
+/* Header buttons stay on one row at the right; the title and text take what's left
+   (a long description used to push the buttons onto two uneven lines). */
+.page-head > div:first-child { flex: 1 1 auto; min-width: 0; }
+.page-actions { flex: none; flex-wrap: nowrap; justify-content: flex-end; }
+@media (max-width: 900px) { .page-actions { flex-wrap: wrap; justify-content: flex-start; } }
 
 /* ---------- editor layout: form on the left, publish box on the right ---------- */
 .seo-editor { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 20px; align-items: start; margin-top: 18px; }
@@ -215,7 +220,8 @@ textarea.code, .seo-pre { font-family: ui-monospace, 'Cascadia Mono', Consolas, 
 .dv-frame iframe { display: block; border: 0; background: #0b0b0c; transform-origin: 0 0; }
 .dv-loading { position: absolute; inset: 0; display: grid; place-items: center; color: var(--muted); font-size: 13px; background: #0b0b0c; pointer-events: none; opacity: 0; transition: opacity .15s; }
 .dv.busy .dv-loading { opacity: .75; }
-.dv-page { padding: 0; overflow: hidden; }
+.dv-page { margin-top: 18px; padding: 0; overflow: hidden; }
+.dv-page + .card { margin-top: 18px; }
 .dv-page .dv-stage { height: max(560px, calc(100vh - 250px)); }
 
 /* the parts list under the template */
