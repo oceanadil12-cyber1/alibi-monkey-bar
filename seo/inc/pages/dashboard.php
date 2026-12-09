@@ -69,7 +69,7 @@ function seo_page_dashboard(): void
         . (!$writable ? '<div class="callout warn">' . icon('alert', 16) . '<span>The folder <code>api/data/seo/</code> can\'t be written to, so published changes may not reach the website. Ask the Software Team to check its permissions.</span></div>' : '')
         . $quick . $stats
         . '<div class="cols">'
-        . card('SEO health of each page', '<div class="table"><table class="tbl"><thead><tr><th>Page</th><th>Checks</th><th>Most important</th></tr></thead><tbody>' . $health . '</tbody></table></div>')
+        . card('SEO health of each page', '<div class="table"><table class="tbl health"><thead><tr><th>Page</th><th>Checks</th><th>Most important</th></tr></thead><tbody>' . $health . '</tbody></table></div>')
         . '<div>'
         . card('Waiting to be published', $waiting ? '<ul class="seo-mini" id="waiting">' . implode('', $waiting) . '</ul>' : '<p class="muted small" id="waiting">Everything saved is published.</p>')
         . card('Latest changes', $recent !== '' ? '<ul class="seo-mini">' . $recent . '</ul>' : '<p class="muted small">Nothing yet.</p>', '<a class="btn sm ghost" href="' . h(admin_url('history')) . '">All</a>')

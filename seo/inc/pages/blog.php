@@ -97,7 +97,47 @@ function seo_page_blog(): void
 {
     $key = preg_replace('/[^a-z0-9]/', '', (string) ($_GET['key'] ?? ''));
     if ($key !== '') seo_blog_edit($key);
+    if (($_GET['view'] ?? '') === 'template') seo_blog_template();
     seo_blog_list();
+}
+
+/** A post's look on the website, framed: Desktop / Phone, scaled to fit (seo.js, data-pv). */
+function seo_device_preview(string $src, string $iframeName, array $views = [], string $extraBar = ''): string
+{
+    $tabs = '';
+    foreach ($views as $i => [$label, $url]) {
+        $tabs .= '<button type="button" data-pv-src="' . h($url) . '"' . ($i === 0 ? ' class="on" aria-pressed="true"' : ' aria-pressed="false"') . '>' . h($label) . '</button>';
+    }
+    return '<div class="dv-bar">'
+        . ($tabs !== '' ? '<div class="dv-seg" role="group" aria-label="What to show">' . $tabs . '</div>' : '')
+        . $extraBar . '<span class="grow"></span>'
+        . '<div class="dv-seg" role="group" aria-label="Screen size">'
+        . '<button type="button" data-pv-device="desktop" class="on" aria-pressed="true">Desktop</button>'
+        . '<button type="button" data-pv-device="phone" aria-pressed="false">' . icon('phone', 14) . '<span>Phone</span></button></div>'
+        . '</div>'
+        . '<div class="dv-stage"><div class="dv-frame"><iframe name="' . h($iframeName) . '"' . ($src !== '' ? ' src="' . h($src) . '"' : '')
+        . ' title="Preview of the post on the website"></iframe><div class="dv-loading" aria-hidden="true">Loading…</div></div></div>';
+}
+
+/** Blog posts → Blog template: an example post on the website's own look. */
+function seo_blog_template(): void
+{
+    require_once __DIR__ . '/../blog-sample.php';
+    $post = admin_url('', ['preview' => 'blog-sample']);
+    $list = admin_url('', ['preview' => 'blog-sample-list']);
+    $parts = '';
+    foreach (seo_blog_template_parts() as $i => [$name, $what, $field]) {
+        $parts .= '<li><span class="tpl-n">' . ($i + 1) . '</span><div><b>' . h($name) . '</b><p>' . $what . '</p><small>Filled in from: ' . h($field) . '</small></div></li>';
+    }
+    $body = page_head('Blog template', 'How a blog post looks on the website once it is live. This one is an example: every post you write gets the same design, you only fill in the fields.',
+            btn_link('All posts', admin_url('blog'), 'ghost', 'left')
+            . btn_link('Start a post from this template', admin_url('blog', ['key' => 'new', 'from' => 'sample']), 'primary', 'plus'))
+        . '<section class="card dv dv-page" data-pv>'
+        . seo_device_preview($post, 'seo-template', [['A blog post', $post], ['The blog page', $list]],
+            '<a class="btn sm ghost" data-pv-open href="' . h($post) . '" target="_blank" rel="noopener">' . icon('external', 14) . '<span>Open full size</span></a>')
+        . '</section>'
+        . card('What each part is', '<ol class="tpl-parts">' . $parts . '</ol><p class="hint">Only the parts you fill in are shown: a post without FAQs simply has no FAQ section. The example isn\'t on the website; nothing here is published.</p>');
+    seo_render('Blog template', $body, 'blog');
 }
 
 /** A post's state for lists: [label, tone]. */
@@ -140,6 +180,7 @@ function seo_blog_list(): void
     }
     $body = page_head('Blog posts', 'Write a post with the blog template: fill in the fields, preview it, then publish. No code needed.',
             btn_link('Write a new post', admin_url('blog', ['key' => 'new']), 'primary', 'plus')
+            . btn_link('Blog template', admin_url('blog', ['view' => 'template']), '', 'book')
             . btn_link('Blog page', SITE_BASE . 'blog/', 'ghost', 'external', ' target="_blank" rel="noopener"'))
         . tabs_html([
             ['label' => 'All', 'href' => admin_url('blog'), 'on' => $view === 'all', 'count' => $counts['all']],
@@ -148,7 +189,7 @@ function seo_blog_list(): void
         ])
         . ($list !== ''
             ? '<div class="table"><table class="tbl"><thead><tr><th>Post</th><th>Status</th><th>Date</th><th>Checks</th><th>Last change</th><th></th></tr></thead><tbody>' . $list . '</tbody></table></div>'
-            : empty_state($rows ? 'Nothing here' : 'No blog posts yet', $rows ? '' : 'Click <b>Write a new post</b> to start. The blog page and the menu link appear once the first post is published.', 'book'));
+            : empty_state($rows ? 'Nothing here' : 'No blog posts yet', $rows ? '' : 'Click <b>Write a new post</b> to start, or open the <a href="' . h(admin_url('blog', ['view' => 'template'])) . '">blog template</a> to see how a post will look. The blog page and the menu link appear once the first post is published.', 'book'));
     if (empty($site['blog_on'])) $body = '<div class="callout warn">' . icon('alert', 16) . '<span>The blog is switched off under Settings, so posts aren\'t shown on the website.</span></div>' . $body;
     seo_render('Blog posts', $body, 'blog');
 }
@@ -209,6 +250,12 @@ function seo_blog_edit(string $key): void
     }
 
     $b = $isNew ? seo_defaults('blog') : seo_draft('blog', $key);
+    $fromSample = $isNew && ($_GET['from'] ?? '') === 'sample';
+    if ($fromSample) {
+        // "Start a post from this template": the example's structure, to change into the real thing.
+        require_once __DIR__ . '/../blog-sample.php';
+        $b = seo_merge('blog', '', ['published_date' => '', 'related' => []] + seo_blog_samples()['sample']);
+    }
     if ($isNew) $b['author'] = (string) ($_SESSION['seo_name'] ?? '') !== 'Owner' ? (string) ($_SESSION['seo_name'] ?? '') : '';
     $title = $isNew ? 'New blog post' : ($b['title'] ?: 'Untitled post');
     [$state, $tone] = $row ? seo_blog_state($row) : ['Not saved yet', 'muted'];
@@ -303,7 +350,9 @@ function seo_blog_edit(string $key): void
         . seo_textarea('schema_custom', 'Extra schema (JSON-LD, optional)', $b['schema_custom'], ['rows' => 6, 'max' => 20000, 'code' => true, 'wide' => true, 'placeholder' => '{ "@context": "https://schema.org", "@type": "Event", … }']);
 
     $issues = $isNew ? [] : seo_check_blog($key, $b, $others);
-    $side = card('Publish', ($row ? seo_row_meta($row) : '<p class="muted small">Not saved yet.</p>') . seo_actions([
+    $side = card('Publish', ($row ? seo_row_meta($row) : '<p class="muted small">Not saved yet.</p>')
+        . '<button type="button" class="btn dv-open-btn" data-pv-toggle aria-expanded="false">' . icon('phone', 16) . '<span>Live preview</span></button>'
+        . seo_actions([
             'status' => seo_status($row), 'publish' => true,
             'preview' => admin_url('', ['preview' => 'blog', 'key' => $isNew ? '' : $key]),
             'unpublish' => 'Take this post off the website? It stays here as a draft.',
@@ -325,7 +374,15 @@ function seo_blog_edit(string $key): void
         . card('Social sharing', $social)
         . card('Schema', $schema);
 
-    $body = $head . form_open($back, 'seo-form') . '<div class="seo-editor"><div class="seo-main">' . $main . '</div><aside class="seo-side">' . $side . '</aside></div></form>';
+    $previewUrl = admin_url('', ['preview' => 'blog', 'key' => $isNew ? '' : $key]);
+    $note = $fromSample ? '<div class="callout">' . icon('info', 16) . '<span>This post starts from the example in the <a href="' . h(admin_url('blog', ['view' => 'template'])) . '">blog template</a>. Change the words and pictures to your own, then save or publish. Nothing is on the website yet.</span></div>' : '';
+    // Live preview: the form as typed, sent to a frame beside the editor (seo.js, data-pv-live).
+    $liveBtn = '<button type="submit" hidden name="do" value="preview" formaction="' . h($previewUrl) . '" formtarget="seo-live" formnovalidate data-no-dirty data-pv-submit tabindex="-1"></button>';
+    $drawer = '<aside class="dv dv-drawer" data-pv data-pv-live hidden aria-label="Live preview">'
+        . seo_device_preview('', 'seo-live', [], '<b class="dv-title">Live preview</b>')
+        . '<p class="dv-note">Updates as you type. This shows your changes before they are saved; nothing goes live until you publish.</p>'
+        . '<button type="button" class="btn-tiny dv-close" data-pv-toggle aria-label="Close the live preview" title="Close">&times;</button></aside>';
+    $body = $head . $note . form_open($back, 'seo-form') . $liveBtn . '<div class="seo-editor"><div class="seo-main">' . $main . '</div><aside class="seo-side">' . $side . '</aside></div></form>' . $drawer;
     seo_render($title, $body, 'blog');
 }
 

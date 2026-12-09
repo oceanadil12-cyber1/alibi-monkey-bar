@@ -1,7 +1,8 @@
 /* SEO & Marketing panel: the editor's live parts. No libraries.
    Length counters, Google and social previews, repeating rows (FAQs, sections,
    redirects), image upload and picker, "Insert link", heading outline, slug from title,
-   and a warning before leaving a form with unsaved changes. */
+   the desktop / phone post preview (blog template, live preview), and a warning before
+   leaving a form with unsaved changes. */
 (() => {
   'use strict';
   const $ = (s, r = document) => r.querySelector(s);
@@ -328,6 +329,92 @@
     });
   }
   wire(document);
+
+  // ----- Device preview: the blog template page and the editor's live preview -----
+  // The page is drawn at a real screen width (1440 laptop, 390 phone) so the site's own
+  // phone layout kicks in, then scaled down to fit the box.
+  const PV_WIDTH = { desktop: 1440, phone: 390 };
+  function pvFit(pv) {
+    const stage = $('.dv-stage', pv), frame = $('.dv-frame', pv), ifr = $('iframe', pv);
+    if (!stage || !ifr || !stage.clientWidth) return;
+    const device = pv.dataset.device || 'desktop';
+    const w = PV_WIDTH[device];
+    const pad = 32, border = device === 'phone' ? 20 : 2;
+    const roomW = stage.clientWidth - pad - border, roomH = stage.clientHeight - pad - border;
+    const scale = Math.min(1, roomW / w);
+    const h = device === 'phone' ? Math.min(roomH, 844 * scale) : roomH;
+    ifr.style.width = w + 'px';
+    ifr.style.height = Math.round(h / scale) + 'px';
+    ifr.style.transform = 'scale(' + scale + ')';
+    frame.style.width = Math.round(w * scale + border) + 'px';
+    frame.style.height = Math.round(h + border) + 'px';
+  }
+  const pvPress = (btns, on) => btns.forEach((b) => { b.classList.toggle('on', b === on); b.setAttribute('aria-pressed', b === on ? 'true' : 'false'); });
+  $$('[data-pv]').forEach((pv) => {
+    pv.dataset.device = 'desktop';
+    const ifr = $('iframe', pv);
+    let scrollKeep = 0;
+    ifr.addEventListener('load', () => {
+      pv.classList.remove('busy');
+      try { if (scrollKeep) ifr.contentWindow.scrollTo(0, scrollKeep); } catch (e) { /* not the same site */ }
+    });
+    pv.pvBeforeLoad = () => {
+      try { scrollKeep = ifr.contentWindow.scrollY || 0; } catch (e) { scrollKeep = 0; }
+      pv.classList.add('busy');
+    };
+    const devBtns = $$('[data-pv-device]', pv);
+    devBtns.forEach((b) => b.addEventListener('click', () => {
+      pv.dataset.device = b.dataset.pvDevice;
+      pvPress(devBtns, b);
+      pvFit(pv);
+    }));
+    const srcBtns = $$('[data-pv-src]', pv);
+    srcBtns.forEach((b) => b.addEventListener('click', () => {
+      pvPress(srcBtns, b);
+      scrollKeep = 0;
+      pv.classList.add('busy');
+      ifr.src = b.dataset.pvSrc;
+      const open = $('[data-pv-open]', pv);
+      if (open) open.href = b.dataset.pvSrc;
+    }));
+    if (window.ResizeObserver) new ResizeObserver(() => pvFit(pv)).observe($('.dv-stage', pv));
+    window.addEventListener('resize', () => pvFit(pv));
+    // Still loading when this script runs? Show "Loading…" until it is done.
+    try { if (ifr.getAttribute('src') && ifr.contentDocument && ifr.contentDocument.readyState !== 'complete') pv.classList.add('busy'); } catch (e) { /* not the same site */ }
+    pvFit(pv);
+  });
+
+  // The editor's live preview: the form as typed goes to the frame (never saved).
+  const live = $('[data-pv-live]');
+  const liveSend = $('[data-pv-submit]');
+  if (live && liveSend && liveSend.form) {
+    const f = liveSend.form;
+    let timer = 0;
+    const refresh = () => {
+      clearTimeout(timer);
+      if (live.hidden) return;
+      live.pvBeforeLoad();
+      f.requestSubmit ? f.requestSubmit(liveSend) : liveSend.click();
+    };
+    const soon = () => { if (!live.hidden) { clearTimeout(timer); timer = setTimeout(refresh, 900); } };
+    f.addEventListener('input', soon);
+    f.addEventListener('change', soon);
+    // Sections and FAQs added, moved or removed.
+    f.addEventListener('click', (e) => { if (e.target.closest('[data-rep-up],[data-rep-down],[data-rep-remove],[data-rep-add],[data-block-add]')) soon(); });
+    const toggles = $$('[data-pv-toggle]');
+    const setOpen = (open) => {
+      live.hidden = !open;
+      body.classList.toggle('dv-on', open);
+      toggles.forEach((t) => t.hasAttribute('aria-expanded') && t.setAttribute('aria-expanded', open ? 'true' : 'false'));
+      try { localStorage.setItem('seo-live-preview', open ? '1' : ''); } catch (e) { /* private mode */ }
+      if (open) { pvFit(live); refresh(); }
+    };
+    toggles.forEach((t) => t.addEventListener('click', () => setOpen(live.hidden)));
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !live.hidden && !e.target.closest('input,textarea,select')) setOpen(false); });
+    let wasOpen = false;
+    try { wasOpen = localStorage.getItem('seo-live-preview') === '1'; } catch (e) { /* private mode */ }
+    if (wasOpen && window.innerWidth > 1100) setOpen(true);
+  }
 
   // ----- Unsaved changes: ask before leaving -----
   let dirty = false;

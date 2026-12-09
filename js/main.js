@@ -123,7 +123,7 @@ document.addEventListener('DOMContentLoaded', () => {
           const note = section.querySelector('.happy-hour-head p');
           if (note) note.textContent = hh.note;
           const list = section.querySelector('.menu-items');
-          if (list) list.innerHTML = hh.items.map((i) => `<div class="menu-item"><div class="menu-item-info"><h4>${esc(i.name)}</h4>${i.desc ? `<p>${esc(i.desc)}</p>` : ''}</div><div class="menu-item-price"><span>${money(i.price)}</span></div></div>`).join('');
+          if (list) list.innerHTML = hh.items.map((i) => `<div class="menu-item"><div class="menu-item-info"><h3>${esc(i.name)}</h3>${i.desc ? `<p>${esc(i.desc)}</p>` : ''}</div><div class="menu-item-price"><span>${money(i.price)}</span></div></div>`).join('');
           const sides = section.querySelector('.happy-hour-sides');
           if (sides) sides.innerHTML = hh.sides.map((s) => `<span>${esc(s.name)} <strong>${money(s.price)}</strong></span>`).join('');
         }

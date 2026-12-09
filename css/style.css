@@ -750,7 +750,7 @@ img {
   padding: 24px 20px;
 }
 
-.event-card-body h4 {
+.event-card-body h4, .event-card-body h3 {
   font-size: 20px;
   margin-bottom: 6px;
 }
@@ -886,7 +886,7 @@ img {
   font-size: 18px;
 }
 
-.visit-detail h4 {
+.visit-detail h4, .visit-detail h3 {
   font-family: 'Inter', sans-serif;
   font-size: 14px;
   font-weight: 600;
@@ -1022,7 +1022,7 @@ img {
   color: var(--gold);
 }
 
-.footer-col h4 {
+.footer-col h4, .footer-col h3 {
   font-family: 'Inter', sans-serif;
   font-size: 13px;
   font-weight: 600;
@@ -1208,7 +1208,7 @@ img {
   border-bottom: 1px solid var(--border);
 }
 
-.menu-item-info h4 {
+.menu-item-info h4, .menu-item-info h3 {
   font-family: 'Playfair Display', serif;
   font-size: 18px;
   margin-bottom: 6px;
@@ -1366,7 +1366,7 @@ img {
   padding-bottom: 12px;
 }
 
-.menu-items--compact .menu-item-info h4 {
+.menu-items--compact .menu-item-info h4, .menu-items--compact .menu-item-info h3 {
   font-size: 16px;
   margin-bottom: 0;
 }
@@ -2383,12 +2383,12 @@ body.order-lock {
   object-fit: cover;
 }
 
-.entertainment-feature-content h3 {
+.entertainment-feature-content h3, .entertainment-feature-content h2 {
   font-size: 36px;
   margin-bottom: 16px;
 }
 
-.entertainment-feature-content h3 em {
+.entertainment-feature-content h3 em, .entertainment-feature-content h2 em {
   color: var(--gold);
   font-style: italic;
 }
@@ -2445,7 +2445,7 @@ body.order-lock {
   margin-bottom: 24px;
 }
 
-.private-feature h4 {
+.private-feature h4, .private-feature h3 {
   font-size: 22px;
   margin-bottom: 12px;
 }
@@ -2533,12 +2533,12 @@ body.order-lock {
   object-fit: cover;
 }
 
-.about-story-content h3 {
+.about-story-content h3, .about-story-content h2 {
   font-size: 36px;
   margin-bottom: 24px;
 }
 
-.about-story-content h3 em {
+.about-story-content h3 em, .about-story-content h2 em {
   color: var(--gold);
   font-style: italic;
 }
@@ -2566,7 +2566,7 @@ body.order-lock {
   margin-bottom: 20px;
 }
 
-.about-value h4 {
+.about-value h4, .about-value h3 {
   font-size: 20px;
   margin-bottom: 10px;
 }
@@ -2586,8 +2586,15 @@ body.order-lock {
   background: linear-gradient(135deg, var(--gold-dark), var(--gold));
 }
 
-.stat-item h3 {
+.stat-item h3, .stat-item .stat-num {
   font-size: 48px;
+}
+
+/* The numbers aren't headings (a script counts them up), but look like the old H3. */
+.stat-item .stat-num {
+  font-family: 'Playfair Display', serif;
+  font-weight: 600;
+  line-height: 1.2;
   color: var(--black);
   margin-bottom: 8px;
 }
@@ -2733,7 +2740,7 @@ body.order-lock {
   .footer-grid { grid-template-columns: 1fr; }
   .stats-bar { grid-template-columns: 1fr; }
   .stat-item { padding: 16px 0; }
-  .stat-item h3 { font-size: 36px; }
+  .stat-item h3, .stat-item .stat-num { font-size: 36px; }
 
   .page-banner { height: 300px; margin-top: 0; }
   .page-banner h1 { font-size: 36px; }
@@ -3014,7 +3021,7 @@ body.ev-tabbed .ev-day-title {
   padding: 18px 20px 20px;
 }
 
-.ev-body h4 {
+.ev-body h4, .ev-body h3 {
   font-size: 20px;
   line-height: 1.25;
 }
@@ -3570,7 +3577,7 @@ body.ev-tabbed .ev-day-title {
 /* Compact cards for the slider (the Events page keeps its full-size cards). */
 .ev-slide .ev-time { top: 10px; left: 10px; padding: 5px 10px; font-size: 12px; }
 .ev-slide .ev-body { gap: 4px; padding: 14px 14px 16px; }
-.ev-slide .ev-body h4 { font-size: 17px; }
+.ev-slide .ev-body h4, .ev-slide .ev-body h3 { font-size: 17px; }
 .ev-slide .ev-host { font-size: 11px; letter-spacing: 0.8px; }
 
 .ev-slide .ev-host,
@@ -3618,7 +3625,7 @@ body.ev-tabbed .ev-day-title {
   .ev-slider-track { gap: 14px; }
   .ev-slide .ev-time { top: 8px; left: 8px; padding: 4px 8px; font-size: 11px; }
   .ev-slide .ev-body { padding: 12px 12px 14px; }
-  .ev-slide .ev-body h4 { font-size: 15px; }
+  .ev-slide .ev-body h4, .ev-slide .ev-body h3 { font-size: 15px; }
   .ev-slide .ev-host { font-size: 11px; }
   .ev-slide .ev-desc { font-size: 12px; }
   .ev-slider-viewport {
@@ -4658,7 +4665,7 @@ html {
     padding: 36px 20px;
   }
   .stat-item { padding: 12px 0; }
-  .stat-item h3 { font-size: 32px; }
+  .stat-item h3, .stat-item .stat-num { font-size: 32px; }
   .stat-item p { font-size: 11px; letter-spacing: 1.5px; }
 }
 
@@ -4751,20 +4758,20 @@ html {
 @media (max-width: 768px) {
   .private-feature { padding: 36px 24px; }
   .private-feature-icon { font-size: 36px; margin-bottom: 18px; }
-  .private-feature h4 { font-size: 20px; }
+  .private-feature h4, .private-feature h3 { font-size: 20px; }
 }
 
 /* Entertainment feature sections on mobile */
 @media (max-width: 768px) {
   .entertainment-feature-img { height: 300px; }
-  .entertainment-feature-content h3 { font-size: 28px; }
+  .entertainment-feature-content h3, .entertainment-feature-content h2 { font-size: 28px; }
   .entertainment-feature-content p { font-size: 14px; }
 }
 
 /* About page improvements on mobile */
 @media (max-width: 768px) {
   .about-story-img { height: 350px; }
-  .about-story-content h3 { font-size: 28px; }
+  .about-story-content h3, .about-story-content h2 { font-size: 28px; }
 }
 
 /* Events at-a-glance compact on small mobile */
@@ -4826,7 +4833,7 @@ html, body {
 
 /* Menu items on very small screens */
 @media (max-width: 375px) {
-  .menu-item-info h4 { font-size: 16px; }
+  .menu-item-info h4, .menu-item-info h3 { font-size: 16px; }
   .menu-item-price { font-size: 17px; }
   .menu-nav a { font-size: 10px; padding: 14px 5px; }
 }

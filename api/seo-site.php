@@ -95,7 +95,7 @@ function seo_get_description(string $html): string
  *   schema       list of schema arrays for this page; schema_custom: hand-written JSON-LD strings
  *   crumbs       [[name, path], ...] for BreadcrumbList (Home is added)
  *   blog_active  highlight the Blog link in the menu
- *   preview      a preview from the panel ('draft' | 'live' | 'version'): no tracking, a banner, noindex
+ *   preview      a preview from the panel ('draft' | 'live' | 'version' | 'sample'): no tracking, a banner, noindex
  *   base         add <base href> (pages that don't sit at the site root, and previews)
  */
 function seo_decorate(string $html, array $snap, array $ctx): string
@@ -189,7 +189,7 @@ function seo_decorate(string $html, array $snap, array $ctx): string
 /** "PREVIEW" banner at the top of a preview, so nobody mistakes it for the live site. */
 function seo_preview_bar(string $mode): string
 {
-    $label = ['draft' => 'Preview of your saved drafts and unsaved changes — not live yet', 'live' => 'This is what is live on the website now', 'version' => 'Preview of an earlier version'][$mode] ?? 'Preview';
+    $label = ['draft' => 'Preview of your saved drafts and unsaved changes — not live yet', 'live' => 'This is what is live on the website now', 'version' => 'Preview of an earlier version', 'sample' => 'Example: this is how the blog looks once posts are live'][$mode] ?? 'Preview';
     return '<div style="position:sticky;top:0;z-index:99999;padding:8px 14px;background:#c8a84e;color:#14140f;font:600 13px/1.3 Inter,system-ui,sans-serif;text-align:center;letter-spacing:.3px">'
         . 'PREVIEW · ' . seo_h($label) . '</div>';
 }

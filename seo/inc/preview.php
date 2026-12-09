@@ -7,6 +7,7 @@
  *   POST ?preview=page&file=about.html         the editor's form as typed (not saved)
  *   ?preview=blog&key=…  ?preview=blog-list  ?preview=code&key=…  ?preview=settings&key=site|tracking|schema
  *   ?preview=rev&id=…                          an earlier version from the history
+ *   ?preview=blog-sample  ?preview=blog-sample-list   the blog template's example posts
  *
  * Tracking codes never run in a preview (the team's visits would be counted), and the
  * page carries a "PREVIEW" banner and noindex.
@@ -17,6 +18,15 @@ function seo_preview(string $type): void
 {
     if (is_post() && !hash_equals(admin_csrf(), (string) ($_POST['csrf'] ?? ''))) {
         seo_preview_send('<p style="font:16px system-ui;padding:40px">This page had expired. Go back, reload the editor and try again.</p>');
+    }
+    // The blog template: example posts on the live site's look (nothing of the team's drafts).
+    if ($type === 'blog-sample' || $type === 'blog-sample-list') {
+        require_once __DIR__ . '/blog-sample.php';
+        $snap = seo_live();
+        $snap['blogs'] = seo_blog_samples();
+        seo_preview_send($type === 'blog-sample'
+            ? seo_render_blog_post('sample', $snap, ['preview' => 'sample'])
+            : seo_render_blog_list($snap, 1, ['preview' => 'sample']));
     }
     $live = !empty($_GET['live']);
     $snap = $live ? seo_live() : seo_snapshot_from_db(true);
