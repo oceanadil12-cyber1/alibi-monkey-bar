@@ -161,6 +161,8 @@ function seo_decorate(string $html, array $snap, array $ctx): string
     }
     foreach ((array) ($ctx['schema'] ?? []) as $s) $head .= seo_ld($s);
     foreach ((array) ($ctx['schema_custom'] ?? []) as $json) $head .= seo_ld_custom((string) $json);
+    // Schema code pasted on the Schema page for this page (or for every page).
+    foreach (seo_schema_entries_for($snap, (string) ($ctx['target'] ?? '')) as $json) $head .= seo_ld_custom($json);
 
     // Tracking codes and custom code (never in a preview's tracking: it would count the team's visits)
     $track = ['head' => '', 'body_start' => '', 'body_end' => ''];

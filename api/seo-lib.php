@@ -134,6 +134,11 @@ function seo_defaults(string $kind, string $key = ''): array
             'custom' => '',
         ];
     }
+    if ($kind === 'settings' && $key === 'schema_pages') {
+        // Schema code pasted on the Schema page, one entry per piece:
+        // ['id', 'page' => 'index.html' | 'all' | 'blog', 'code' => JSON-LD, 'on' => bool, 'by', 'at']
+        return ['entries' => []];
+    }
     return [];
 }
 
@@ -575,7 +580,7 @@ function seo_snapshot_from_db(bool $drafts = false): array
         if ($kind === 'page' && seo_page_exists($key)) $snap['pages'][$key] = seo_merge('page', '', $data);
         elseif ($kind === 'blog') $snap['blogs'][$key] = seo_merge('blog', '', $data);
         elseif ($kind === 'code') $snap['code'][$key] = seo_merge('code', '', $data);
-        elseif ($kind === 'settings' && in_array($key, ['site', 'tracking', 'schema'], true)) $snap['settings'][$key] = seo_merge('settings', $key, $data);
+        elseif ($kind === 'settings' && in_array($key, ['site', 'tracking', 'schema', 'schema_pages'], true)) $snap['settings'][$key] = seo_merge('settings', $key, $data);
         $snap['meta'][$kind . '/' . $key] = ['published_at' => $r['published_at'], 'updated_at' => $r['updated_at']];
     }
     return $snap;
@@ -812,6 +817,55 @@ function seo_json_problem(string $json): string
     $data = json_decode($json, true);
     if (!is_array($data)) return 'The custom schema must be a JSON object, like {"@context": "https://schema.org", "@type": "Event", …}.';
     return '';
+}
+
+/**
+ * Schema code as the team pasted it (JSON, or one or more <script type="application/ld+json">
+ * blocks) → [JSON to keep, problem or '']. Several blocks become one list.
+ */
+function seo_schema_clean(string $code): array
+{
+    $code = trim(preg_replace('/<!--.*?-->/s', '', str_replace("\r\n", "\n", $code)));
+    if ($code === '') return ['', 'Paste the schema code first.'];
+    if (stripos($code, '<script') !== false) {
+        if (!preg_match_all('#<script\b[^>]*>(.*?)</script>#is', $code, $m) || !$m[1]) return ['', 'The code has a <script> tag that isn\'t closed with </script>.'];
+        $parts = array_values(array_filter(array_map('trim', $m[1]), fn($x) => $x !== ''));
+        if (!$parts) return ['', 'The <script> tags are empty.'];
+        foreach ($parts as $i => $part) {
+            if ($p = seo_json_problem($part)) return ['', (count($parts) > 1 ? 'Block ' . ($i + 1) . ': ' : '') . $p];
+        }
+        $code = count($parts) === 1 ? $parts[0] : '[' . implode(",\n", $parts) . ']';
+    }
+    if ($p = seo_json_problem($code)) return ['', $p];
+    $data = json_decode($code, true);
+    if (!seo_schema_types($code)) return ['', 'This doesn\'t look like schema: it needs an "@type", like {"@context": "https://schema.org", "@type": "Event", …}.'];
+    return [(string) json_encode($data, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE), ''];
+}
+
+/** The @type names in a piece of JSON-LD (objects, lists and @graph), e.g. ['Event', 'Offer']: top level only. */
+function seo_schema_types(string $json): array
+{
+    $data = json_decode($json, true);
+    if (!is_array($data)) return [];
+    $items = array_is_list($data) ? $data : (isset($data['@graph']) && is_array($data['@graph']) ? $data['@graph'] : [$data]);
+    $out = [];
+    foreach ($items as $it) {
+        if (!is_array($it) || !isset($it['@type'])) continue;
+        foreach ((array) $it['@type'] as $t) if (is_string($t) && $t !== '') $out[] = $t;
+    }
+    return array_values(array_unique($out));
+}
+
+/** The pasted schema entries that go on a page ('index.html', 'blog', …): JSON strings. */
+function seo_schema_entries_for(array $snap, string $target): array
+{
+    $out = [];
+    foreach ((array) (seo_setting($snap, 'schema_pages')['entries'] ?? []) as $e) {
+        if (!is_array($e) || empty($e['on']) || trim((string) ($e['code'] ?? '')) === '') continue;
+        $page = (string) ($e['page'] ?? '');
+        if ($page === 'all' || ($target !== '' && $page === $target)) $out[] = (string) $e['code'];
+    }
+    return $out;
 }
 
 /** Organization (as the chosen business type) and WebSite schema. */

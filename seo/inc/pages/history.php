@@ -13,7 +13,7 @@ function seo_item_url(string $kind, string $key): string
     if ($kind === 'page') return admin_url('pages', ['file' => $key]);
     if ($kind === 'blog') return admin_url('blog', ['key' => $key]);
     if ($kind === 'code') return admin_url('code', ['key' => $key]);
-    return admin_url(['tracking' => 'tracking', 'schema' => 'schema', 'site' => 'settings'][$key] ?? 'settings');
+    return admin_url(['tracking' => 'tracking', 'schema' => 'schema', 'schema_pages' => 'schema', 'site' => 'settings'][$key] ?? 'settings');
 }
 
 function seo_page_history(): void
