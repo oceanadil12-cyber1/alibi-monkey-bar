@@ -31,7 +31,7 @@
   }, await fetch(new URL('api/chat-settings.php', SITE).href).then((r) => (r.ok ? r.json() : {})).catch(() => ({})));
   if (!CFG.enabled) return; // switched off in the admin: no button, no chat
 
-  const LOGO = new URL(CFG.logo || 'images/apple-touch-icon.png', SITE).href;
+  const LOGO = new URL(CFG.logo || 'images/apple-touch-icon.png?v=2', SITE).href;
   const PHONE = CFG.phone;
   const PHONE_DIGITS = PHONE.replace(/\D/g, '');
   const PHONE_TEL = 'tel:' + (PHONE_DIGITS.length === 10 ? '+1' + PHONE_DIGITS : (PHONE.trim().startsWith('+') ? '+' : '') + PHONE_DIGITS);

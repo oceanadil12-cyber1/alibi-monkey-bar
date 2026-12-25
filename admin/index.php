@@ -33,7 +33,7 @@ admin_send_headers();
 
 if (!team_password_set()) {
     admin_render_bare('Switched off',
-        '<div class="login"><div class="login-logo"><img src="' . h(SITE_BASE) . 'images/logo.webp" alt="Georgie\'s Alibi Monkey Bar" height="56"></div>'
+        '<div class="login"><div class="login-logo"><img src="' . h(SITE_BASE) . 'images/logo.webp?v=2" alt="Georgie\'s Alibi Monkey Bar" height="56"></div>'
         . '<h1>The admin panel is switched off</h1>'
         . '<p class="muted">Set <code>admin_password</code> in <code>api/config.php</code> to a long password only the team knows, then reload this page.</p></div>');
 }

@@ -87,7 +87,7 @@ function kds_page(string $title, string $body, bool $withApp = false): void
         . '<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">'
         . '<meta name="robots" content="noindex, nofollow"><meta name="color-scheme" content="dark"><meta name="theme-color" content="#0a0a0c">'
         . '<title>' . h($title) . '</title>'
-        . '<link rel="icon" type="image/png" href="' . h($SITE_BASE) . 'images/favicon-32.png">'
+        . '<link rel="icon" type="image/png" href="' . h($SITE_BASE) . 'images/favicon-32.png?v=2">'
         . '<link rel="stylesheet" href="' . kds_asset('kds.css') . '">'
         . '</head><body' . ($withApp ? ' data-api="' . h($KDS_BASE) . 'api.php"' : '') . '>'
         . $body;
@@ -130,7 +130,7 @@ if (!kds_signed_in()) {
     }
     kds_page('Kitchen Sign In',
         '<div class="kds-login">'
-        . '<div class="kds-login-logo"><img src="' . h($SITE_BASE) . 'images/logo.webp" alt="" height="48"></div>'
+        . '<div class="kds-login-logo"><img src="' . h($SITE_BASE) . 'images/logo.webp?v=2" alt="" height="48"></div>'
         . '<h1>Kitchen Display</h1>'
         . '<p>Sign in with your username and password.</p>'
         . ($error !== '' ? '<div class="kds-error">' . h($error) . '</div>' : '')
@@ -146,7 +146,7 @@ kds_page('Kitchen Display', '
 <div id="kds-app">
     <header class="kds-header">
         <div class="kds-brand">
-            <img src="' . h($SITE_BASE) . 'images/logo.webp" alt="" height="32">
+            <img src="' . h($SITE_BASE) . 'images/logo.webp?v=2" alt="" height="32">
             <span>Kitchen Display</span>
             <small class="kds-who" title="Signed in">' . h((string) ($_SESSION['kds_user'] ?? '')) . '</small>
         </div>

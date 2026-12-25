@@ -80,8 +80,8 @@ if ($menuData && !empty($menuData['categories']) && !empty($menuData['items'])) 
   <title>Dine-In — Table <?= $table ?> | Alibi Monkey Bar</title>
   <meta name="robots" content="noindex, nofollow">
   <meta name="theme-color" content="#0A0A0A">
-  <link rel="icon" type="image/png" sizes="32x32" href="<?= $base ?>images/favicon-32.png">
-  <link rel="apple-touch-icon" href="<?= $base ?>images/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="<?= $base ?>images/favicon-32.png?v=2">
+  <link rel="apple-touch-icon" href="<?= $base ?>images/apple-touch-icon.png?v=2">
   <link rel="preload" href="<?= $base ?>fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="<?= $base ?>fonts/playfair-display-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="<?= $base ?>css/style.css?v=20261208b">
@@ -95,7 +95,7 @@ if ($menuData && !empty($menuData['categories']) && !empty($menuData['items'])) 
     <div class="dinein-screen dinein-screen--active" id="screen-welcome">
       <div class="dinein-welcome">
         <div class="dinein-welcome-logo">
-          <img src="<?= $base ?>images/logo.webp" alt="Georgie's Alibi Monkey Bar" width="280" height="171">
+          <img src="<?= $base ?>images/logo.webp?v=2" alt="Georgie's Alibi Monkey Bar" width="280" height="158">
         </div>
         <div class="dinein-welcome-card">
           <div class="dinein-table-badge">

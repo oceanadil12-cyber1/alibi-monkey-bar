@@ -63,7 +63,7 @@ function admin_head(string $title): string
         . '<meta name="viewport" content="width=device-width, initial-scale=1">'
         . '<meta name="robots" content="noindex, nofollow"><meta name="color-scheme" content="dark"><meta name="theme-color" content="#0b0b0c">'
         . '<title>' . h($title) . '</title>'
-        . '<link rel="icon" type="image/png" href="' . h(SITE_BASE) . 'images/favicon-32.png">'
+        . '<link rel="icon" type="image/png" href="' . h(SITE_BASE) . 'images/favicon-32.png?v=2">'
         . '<link rel="stylesheet" href="' . admin_asset('admin.css') . '"></head>';
 }
 
@@ -104,7 +104,7 @@ function admin_render(string $title, string $bodyHtml, string $active = '', arra
         . '<input type="checkbox" id="navtoggle" class="navtoggle" tabindex="-1" aria-hidden="true">'
         . '<div class="shell">'
         . '<aside class="side" id="side" aria-label="Main">'
-        .   '<a class="side-brand" href="' . h(admin_url()) . '"><img src="' . h(SITE_BASE) . 'images/logo.webp" alt="" height="40">'
+        .   '<a class="side-brand" href="' . h(admin_url()) . '"><img src="' . h(SITE_BASE) . 'images/logo.webp?v=2" alt="" height="40">'
         .   '<span><b>Alibi Admin</b><small>Georgie\'s Alibi Monkey Bar</small></span></a>'
         .   '<nav class="side-nav">' . $nav . '</nav>'
         .   '<div class="side-foot">'

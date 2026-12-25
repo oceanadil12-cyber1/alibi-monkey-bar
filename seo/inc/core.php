@@ -143,7 +143,7 @@ function seo_login(): void
     }
     seo_render_bare('Sign in',
         '<form class="login" method="post">'
-        . '<div class="login-logo"><img src="' . h(SITE_BASE) . 'images/logo.webp" alt="Georgie\'s Alibi Monkey Bar" height="56"></div>'
+        . '<div class="login-logo"><img src="' . h(SITE_BASE) . 'images/logo.webp?v=2" alt="Georgie\'s Alibi Monkey Bar" height="56"></div>'
         . '<h1>SEO &amp; Marketing</h1><p class="muted">For the Marketing and Software teams. Use your team account (made in Admin → Team accounts).</p>'
         . ($error !== '' ? '<div class="flash err" role="alert">' . icon('alert', 16) . '<span>' . h($error) . '</span></div>' : '')
         . '<label class="field"><span>Username</span><input type="text" name="username" value="' . h($username) . '" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="30" required' . ($username === '' ? ' autofocus' : '') . '></label>'
@@ -184,7 +184,7 @@ function seo_head(string $title): string
         . '<meta name="viewport" content="width=device-width, initial-scale=1">'
         . '<meta name="robots" content="noindex, nofollow"><meta name="color-scheme" content="dark"><meta name="theme-color" content="#0b0b0c">'
         . '<title>' . h($title) . '</title>'
-        . '<link rel="icon" type="image/png" href="' . h(SITE_BASE) . 'images/favicon-32.png">'
+        . '<link rel="icon" type="image/png" href="' . h(SITE_BASE) . 'images/favicon-32.png?v=2">'
         . '<link rel="stylesheet" href="' . seo_admin_asset('admin.css') . '">'
         . '<link rel="stylesheet" href="' . seo_asset('seo.css') . '"></head>';
 }
@@ -218,7 +218,7 @@ function seo_render(string $title, string $bodyHtml, string $active = ''): void
         . '<input type="checkbox" id="navtoggle" class="navtoggle" tabindex="-1" aria-hidden="true">'
         . '<div class="shell">'
         . '<aside class="side" id="side" aria-label="Main">'
-        .   '<a class="side-brand" href="' . h(admin_url()) . '"><img src="' . h(SITE_BASE) . 'images/logo.webp" alt="" height="40">'
+        .   '<a class="side-brand" href="' . h(admin_url()) . '"><img src="' . h(SITE_BASE) . 'images/logo.webp?v=2" alt="" height="40">'
         .   '<span><b>SEO &amp; Marketing</b><small>Georgie\'s Alibi Monkey Bar</small></span></a>'
         .   '<nav class="side-nav">' . $nav . '</nav>'
         .   '<div class="side-foot">'
@@ -401,7 +401,7 @@ function seo_serp(string $url, string $title, string $desc, string $titleField, 
 {
     return '<div class="serp" data-serp data-title-from="' . h($titleField) . '" data-desc-from="' . h($descField) . '" data-title-fallback="' . h($title) . '" data-desc-fallback="' . h($desc) . '">'
         . '<p class="serp-label">Google preview</p>'
-        . '<div class="serp-site"><span class="serp-ico"><img src="' . h(SITE_BASE) . 'images/favicon-32.png" alt="" width="18" height="18"></span><span><b>Alibi Monkey Bar</b><small>' . h($url) . '</small></span></div>'
+        . '<div class="serp-site"><span class="serp-ico"><img src="' . h(SITE_BASE) . 'images/favicon-32.png?v=2" alt="" width="18" height="18"></span><span><b>Alibi Monkey Bar</b><small>' . h($url) . '</small></span></div>'
         . '<p class="serp-title" data-serp-title>' . h($title) . '</p>'
         . '<p class="serp-desc" data-serp-desc>' . h($desc) . '</p></div>';
 }

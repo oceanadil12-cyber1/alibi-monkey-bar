@@ -97,7 +97,7 @@ function admin_page_table_qr(): void
 
     // One printable card: $kicker is the small gold line, $big the large word under it.
     $card = fn(string $link, string $kicker, string $big, string $help, string $svgKey, string $alt): string => '<article class="qr-card">'
-        . '<img class="qr-logo" src="' . h(SITE_BASE) . 'images/logo.webp" alt="Georgie\'s Alibi Monkey Bar">'
+        . '<img class="qr-logo" src="' . h(SITE_BASE) . 'images/logo.webp?v=2" alt="Georgie\'s Alibi Monkey Bar">'
         . '<p class="qr-table"><span>' . h($kicker) . '</span><b' . (ctype_digit($big) ? '' : ' class="word"') . '>' . h($big) . '</b></p>'
         . '<div class="qr-code">' . qr_svg($link, $alt) . '</div>'
         . '<p class="qr-cta">Scan to order</p>'

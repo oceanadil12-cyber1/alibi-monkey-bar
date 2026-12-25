@@ -102,7 +102,7 @@ function admin_setup_database(): void
     }
     admin_render_bare('Connect the database',
         '<div class="login setup">'
-        . '<div class="login-logo"><img src="' . h(SITE_BASE) . 'images/logo.webp" alt="Georgie\'s Alibi Monkey Bar" height="56"></div>'
+        . '<div class="login-logo"><img src="' . h(SITE_BASE) . 'images/logo.webp?v=2" alt="Georgie\'s Alibi Monkey Bar" height="56"></div>'
         . '<h1>Connect the database</h1>' . $body . '</div>');
 }
 

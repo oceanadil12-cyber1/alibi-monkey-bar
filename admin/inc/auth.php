@@ -109,7 +109,7 @@ function admin_login(): void
     }
     admin_render_bare('Sign in',
         '<form class="login" method="post">'
-        . '<div class="login-logo"><img src="' . h(SITE_BASE) . 'images/logo.webp" alt="Georgie\'s Alibi Monkey Bar" height="56"></div>'
+        . '<div class="login-logo"><img src="' . h(SITE_BASE) . 'images/logo.webp?v=2" alt="Georgie\'s Alibi Monkey Bar" height="56"></div>'
         . '<h1>Admin sign in</h1><p class="muted">Private area for the Alibi team.</p>'
         . ($error !== '' ? '<div class="flash err" role="alert">' . icon('alert', 16) . '<span>' . h($error) . '</span></div>' : '')
         . '<label class="field"><span>Username</span><input type="text" name="username" value="' . h($username) . '" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="30" placeholder="admin" required' . ($username === '' ? ' autofocus' : '') . '></label>'

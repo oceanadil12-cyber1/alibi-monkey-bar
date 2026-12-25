@@ -99,7 +99,7 @@ function admin_page_chat_settings(): void
         '<label class="field' . ($class !== '' ? ' ' . $class : '') . '"><span>' . h($label) . '</span>' . $control . ($help !== '' ? '<small class="muted">' . $help . '</small>' : '') . '</label>';
     $input = fn(string $name, string $value, int $max, string $extra = '') =>
         '<input name="' . $name . '" value="' . h($value) . '" maxlength="' . $max . '" data-cs="' . $name . '"' . $extra . '>';
-    $logoUrl = SITE_BASE . ($c['logo'] !== '' ? $c['logo'] : 'images/apple-touch-icon.png');
+    $logoUrl = SITE_BASE . ($c['logo'] !== '' ? $c['logo'] : 'images/apple-touch-icon.png?v=2');
 
     $form = '<form method="post" action="' . h(admin_url('chat-settings')) . '" enctype="multipart/form-data" class="cs-form">' . csrf_field()
         . card('Chat on the website', '<div class="form-grid">'
@@ -120,7 +120,7 @@ function admin_page_chat_settings(): void
             . $field('Title', $input('title', $c['title'], 40))
             . $field('Line under the title', $input('status', $c['status'], 60))
             . $field('Welcome message', '<textarea name="welcome" rows="3" maxlength="400" data-cs="welcome">' . h($c['welcome']) . '</textarea>', '', 'wide')
-            . '<div class="field wide"><span>Logo</span><div class="cs-logo"><img src="' . h($logoUrl) . '" alt="Current chat logo" width="56" height="56" data-cs-logo data-default="' . h(SITE_BASE . 'images/apple-touch-icon.png') . '">'
+            . '<div class="field wide"><span>Logo</span><div class="cs-logo"><img src="' . h($logoUrl) . '" alt="Current chat logo" width="56" height="56" data-cs-logo data-default="' . h(SITE_BASE . 'images/apple-touch-icon.png?v=2') . '">'
                 . '<div><input type="file" name="logo_file" accept="image/webp,image/jpeg,image/png" data-cs="logo_file">'
                 . ($c['logo'] !== '' ? '<label class="check"><input type="checkbox" name="logo_default" value="1" data-cs="logo_default"> Use the Alibi logo again</label>' : '')
                 . '<small class="muted">A square WebP, JPG or PNG, up to 2 MB. Shown round in the chat header and welcome.</small></div></div></div>'
