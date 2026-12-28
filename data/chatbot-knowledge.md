@@ -83,7 +83,7 @@
 - Download the Team Member Application on the Contact page (/contact.html), fill it in and bring it to 2266 Wilton Drive.
 
 ## Useful pages
-- Menu, Happy Hour and drinks: /menu.html
+- Menu, Happy Hour and drinks: /menu.html (the printed "Alibi New 2027 Menu" and "Small Bites New Menu 2027" open as PDFs from /menu.html#printed-menus)
 - Weekly lineup: /events.html
 - Entertainment: /entertainment.html
 - Dancers: /dancers.html

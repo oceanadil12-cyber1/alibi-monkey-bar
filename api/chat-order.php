@@ -29,7 +29,7 @@ const ORDER_TOOL = [
                     'items' => [
                         'type'       => 'object',
                         'properties' => [
-                            'dish'     => ['type' => 'string', 'description' => 'Dish name from the food menu, e.g. "Chicken Wings", "The Champ Burger", "Mexican Street Tacos". Use menu names; close matches are accepted.'],
+                            'dish'     => ['type' => 'string', 'description' => 'Dish name from the food menu, e.g. "Alibi\'s Famous Wings", "The Champ Burger", "Mexican Street Tacos". Use menu names; close matches are accepted.'],
                             'size'     => ['type' => 'string', 'description' => 'Size or version when the dish has several, e.g. "12 Wings", "6 Wings", "Beef", "Shrimp"'],
                             'quantity' => ['type' => 'integer', 'description' => 'How many (1-20). Default 1.'],
                             'choices'  => ['type' => 'array', 'items' => ['type' => 'string'], 'description' => 'Only options the guest said (sauce like "BBQ" or "Hot", side like "fries", temperature like "medium rare"). Empty if they said none.'],
@@ -52,6 +52,41 @@ function order_norm(string $s): string
     $s = preg_replace('/[^\p{L}\p{N}]+/u', ' ', $s);
     $s = preg_replace(['/\bmedium\b/', '/\bwell done\b/', '/\bbarbecue\b|\bbar b q\b/', '/\bfry\b/'], ['med', 'well', 'bbq', 'fries'], $s);
     return trim(preg_replace('/\s+/', ' ', $s));
+}
+
+/**
+ * What guests call a dish => its name on the menu, for everyday names the menu
+ * words differently. Skipped when that dish isn't on the menu.
+ */
+const DISH_NICKNAMES = [
+    '/^(?:(?!4\b|four\b)[\p{L}\p{N}]+ )*wings?$/u' => "Alibi's Famous Wings",
+    '/^(?:4|four) (?:[\p{L}]+ )*wings?$/u'           => "Alibi's Famous Wings (4)",
+    '/^(?:french |regular |side of |crispy )*fries$/' => 'Side Items',
+    '/^(?:side of |sweet potato )+fries$/'            => 'Side Items',
+    '/^(?:side of )?(?:tater )?tots$/'                => 'Side Items',
+    '/^(?:side of )?(?:coleslaw|garlic bread|onion rings|jasmine rice)$/' => 'Side Items',
+    '/^(?:street |mexican |chicken |beef )*tacos$/'   => 'Mexican Street Tacos (2)',
+    '/^(?:chicken )?gyro$/'                           => 'Mediterranean Chicken',
+    '/^grilled cheese(?: sandwich)?$/'                => 'Classic Grilled Cheese',
+    '/^(?:sirloin|steak|sirloin steak)$/'             => 'Signature Sirloin (7 oz)',
+    '/^blt(?: sandwich| wrap)?$/'                     => 'Alibi BLT Sandwich or Wrap',
+    '/^(?:turkey |classic )?club(?: sandwich)?$/'     => 'Alibi Classic Club',
+    '/^pepperoni pizza$/'                             => 'Pepperoni Flatbread',
+    '/^cheese pizza$/'                                => 'Classic Cheese Flatbread',
+    '/^margherita pizza$/'                            => 'Margherita Flatbread',
+    '/^(?:pepsi|sodas?|starry|mountain dew|ginger ale|lemonade)$/' => 'Soft Drinks',
+];
+
+/** The key in $names of the dish a nickname stands for, or null. */
+function order_nickname(string $want, array $names)
+{
+    $w = order_norm($want);
+    foreach (DISH_NICKNAMES as $pattern => $name) {
+        if (!preg_match($pattern, $w)) continue;
+        $key = array_search($name, $names, true);
+        if ($key !== false) return $key;
+    }
+    return null;
 }
 
 /**
@@ -187,7 +222,9 @@ function resolve_order(array $items): array
     foreach (array_slice($items, 0, 10) as $req) {
         $want = trim((string) ($req['dish'] ?? ''));
         $qty = max(1, min(20, (int) ($req['quantity'] ?? 1)));
-        [$id, $candidates] = order_match($want, $names, true);
+        $id = order_nickname($want, $names);
+        $candidates = [];
+        if ($id === null) [$id, $candidates] = order_match($want, $names, true);
         if ($id === null) {
             $problems[] = ['dish' => $want, 'problem' => $candidates
                 ? 'Which dish did the guest mean: ' . implode(', ', $candidates) . '?'
