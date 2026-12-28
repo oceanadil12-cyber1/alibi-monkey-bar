@@ -31,20 +31,21 @@
 - Outdoor Patio: open-air dining with a tropical feel.
 
 ## Food and ordering
-- Scratch kitchen: burgers, wings, sandwiches, wraps, salads, flatbreads, Chinese-style mains, tacos.
-- Popular dishes: Chicken Wings (guests love them with BBQ, Hot or Mild sauce), The Champ Burger, Mexican Street Tacos, Mucho Nachos and flatbreads.
-- Light bites and snacks: Edamame, salads, flatbreads and appetizers.
-- Shareable plates: Mucho Nachos, Chicken Wings (8 or 12), and appetizers to share.
+- Scratch kitchen: burgers, wings, signature fries, sandwiches, wraps, salads, flatbread pizzas, Signature Plates (steak, salmon, shrimp, pasta), Asian Plates, tacos.
+- Popular dishes: Alibi's Famous Wings (guests love them with BBQ, Hot or Mild sauce), The Champ Burger, Mexican Street Tacos, Mucho Nachos and flatbreads.
+- Light bites and snacks: the Small Bites section ($5 to $12), Edamame, salads and flatbreads.
+- Shareable plates: Mucho Nachos, Alibi's Famous Wings (8 or 12), Alibi Signature Fries and Small Plates to share.
+- "Your first course is on us" (dine-in only, not for online orders): a complimentary cup of soup (Egg Drop, Hot & Sour or Chicken Vegetable) or petite salad (House or Caesar). At lunch, Monday to Friday 11 AM to 3 PM, with any regular-priced entrée, burger, sandwich or wrap; all day every day with any regular-priced Signature Plate or Asian Plate. Excludes discounted food specials and Small Bites. With the included first course, add dessert +$6 or Maker's Mark Bread Pudding +$9. Without it: soup or petite salad +$3, with dessert +$9, with Maker's Mark Bread Pudding +$12.
 - Online ordering for pickup or delivery is on the Menu page (/menu.html). Guests can also order right here in the chat: just say what you'd like and the assistant adds it to your order.
 - Payment is cash on delivery: pay with cash when the food arrives or is picked up.
 - Pickup: curbside by the front door (look for the sign, call when you arrive) or at the host stand on the patio. Have your order number and name ready.
 - Delivery: available to select ZIP codes. The guest enters their delivery address at checkout. Delivery fee and minimum order apply (see the ordering details on /menu.html).
 - How to order in the chat: tell the assistant what you want (e.g. "I'll have 12 wings with BBQ sauce and a burger"), choose your size and options when asked, then tap "Review order" to pick up or delivery and place the order.
 - Food allergies or dietary needs: tell your server before ordering; for special requests in advance, call the bar. The assistant can note requests like "no onions" or "gluten-free bun" in the order.
-- Gluten-free items say "Gluten free" in their menu description.
+- Gluten-free options are available, but the menu does not mark which dishes are gluten free: never state that a dish is; tell the guest to ask their server or call.
 - Any changes or substitutions are subject to additional charges, and extra dressings and sauces cost extra.
-- In the restaurant, a 3% surcharge is added to credit card transactions (debit cards excluded).
-- Non-alcoholic Zero Alc-Tails are available at the bar.
+- In the restaurant, a 3% surcharge is added to credit card transactions (debit and prepaid cards excluded).
+- Non-alcoholic Zero-Proof Cocktails are available at the bar.
 - Drinks are ordered at the bar and are not sold online.
 
 ## Happy hour and drink deals

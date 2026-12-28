@@ -11,7 +11,7 @@
   <link rel="preload" href="fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/playfair-display-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="images/site/food-drinks-photography-1600.webp" as="image" fetchpriority="high">
-  <link rel="stylesheet" href="css/style.css?v=20261208b">
+  <link rel="stylesheet" href="css/style.css?v=20261228">
 </head>
 <body>
 
@@ -68,8 +68,9 @@
       <a href="#margaritas">Margaritas</a>
       <a href="#martinis">Martinis</a>
       <a href="#cocktails">Cocktails</a>
-      <a href="#zero-alc">Zero Alc-Tails</a>
+      <a href="#zero-alc">Zero-Proof</a>
       <a href="#frozen">Frozen</a>
+      <a href="#beer-wine">Beer &amp; Wine</a>
     </div>
   </nav>
 
@@ -156,6 +157,43 @@
         </div>
       </div>
 
+      <!-- FIRST COURSE OFFER (2027 menu, dine-in only) -->
+      <div class="first-course" id="first-course">
+        <div class="first-course-head">
+          <span class="section-label">Dine-In Only</span>
+          <h2 class="section-title">Your First Course <em>Is On Us</em></h2>
+          <p>A complimentary cup of soup or petite salad: Egg Drop, Hot &amp; Sour or Chicken Vegetable Soup, Petite House or Caesar Salad.</p>
+        </div>
+        <div class="first-course-grid">
+          <div>
+            <h3>Lunch</h3>
+            <p class="first-course-when">Monday &ndash; Friday &middot; 11 AM &ndash; 3 PM</p>
+            <p>With any regular-priced entr&eacute;e, burger, sandwich or wrap.</p>
+          </div>
+          <div>
+            <h3>Signature Dining</h3>
+            <p class="first-course-when">All day &middot; Every day</p>
+            <p>With any regular-priced Signature Plate or Asian Plate.</p>
+          </div>
+          <div>
+            <h3>With your included first course</h3>
+            <ul>
+              <li><span>Add dessert</span> <strong>+$6</strong></li>
+              <li><span>Add Maker&rsquo;s Mark Bread Pudding</span> <strong>+$9</strong></li>
+            </ul>
+          </div>
+          <div>
+            <h3>Without an included first course</h3>
+            <ul>
+              <li><span>Add soup or petite salad</span> <strong>+$3</strong></li>
+              <li><span>Soup or salad &amp; dessert</span> <strong>+$9</strong></li>
+              <li><span>Soup or salad &amp; Maker&rsquo;s Mark Bread Pudding</span> <strong>+$12</strong></li>
+            </ul>
+          </div>
+        </div>
+        <p class="first-course-note">Excludes discounted food specials and Small Bites.</p>
+      </div>
+
       <div id="order-menu" class="order-menu">
         <p class="order-loading">Loading our menu&hellip;</p>
       </div>
@@ -164,7 +202,7 @@
         <p><sup class="menu-raw">*</sup> Consuming raw or undercooked meats, poultry, seafood, shellfish or eggs may increase your risk of foodborne illness, especially if you have certain medical conditions.</p>
         <p>Before placing your order, please inform your server if anyone in your party has a food allergy (such as nuts or fish) or any other dietary restrictions.</p>
         <p>Any changes or substitutions are subject to additional charges. Additional charge for extra dressings &amp; sauces.</p>
-        <p>A 3% surcharge will be added to all credit card transactions (debit cards excluded), which does not exceed the cost of acceptance.</p>
+        <p>A 3% surcharge will be added to all credit card transactions (debit and prepaid cards excluded), which does not exceed the cost of acceptance.</p>
       </div>
 
       <!-- DRINKS (not sold online) -->
@@ -174,12 +212,12 @@
           <h3>Margaritas</h3>
           <div class="line"></div>
         </div>
-        <p class="menu-category-note">Frozen upon request. 2-4-1 does not apply.</p>
+        <p class="menu-category-note">Available frozen upon request. Not included in 2-for-1.</p>
         <div class="menu-items">
           <div class="menu-item">
             <div class="menu-item-info">
-              <h4>Altos Ultimate Margaritas</h4>
-              <p>Altos premium silver tequila, Oasis ultimate margarita. Pick a flavor of Island Oasis fruit: strawberry, passion fruit, mango, blueberry pomegranate or banana.</p>
+              <h4>Altos Ultimate Margarita</h4>
+              <p>Altos premium silver tequila with your choice of classic sour, strawberry, passion fruit, mango, blueberry or pomegranate.</p>
             </div>
             <div class="menu-item-price">
               <span>$18</span>
@@ -187,26 +225,8 @@
           </div>
           <div class="menu-item">
             <div class="menu-item-info">
-              <h4>Espol&ograve;n Passionate Lover-Rita</h4>
-              <p>Espol&ograve;n silver tequila, Island Oasis fresh passion fruit, Oasis ultimate margarita</p>
-            </div>
-            <div class="menu-item-price">
-              <span>$20</span>
-            </div>
-          </div>
-          <div class="menu-item">
-            <div class="menu-item-info">
               <h4>Tropical Mango Margarita</h4>
-              <p>Patr&oacute;n silver tequila, Island Oasis fresh fruit mango, Oasis ultimate margarita</p>
-            </div>
-            <div class="menu-item-price">
-              <span>$23</span>
-            </div>
-          </div>
-          <div class="menu-item">
-            <div class="menu-item-info">
-              <h4>Altos Coco-Colada-Rita</h4>
-              <p>Altos silver tequila, Island Oasis ultimate pi&ntilde;a colada, Island Oasis ultimate margarita. Tasty &amp; tropical.</p>
+              <p>Espolòn Blanco Tequila blended with tropical mango and melon margarita.</p>
             </div>
             <div class="menu-item-price">
               <span>$18</span>
@@ -215,25 +235,16 @@
           <div class="menu-item">
             <div class="menu-item-info">
               <h4>Blueberry Pomegranate-Rita</h4>
-              <p>Altos reposado tequila, pomegranate pucker, Island Oasis fresh blueberry pomegranate, Oasis ultimate margarita</p>
+              <p>Altos Reposado, pomegranate pucker, blueberry and margarita mix.</p>
             </div>
             <div class="menu-item-price">
-              <span>$20</span>
+              <span>$18</span>
             </div>
           </div>
           <div class="menu-item">
             <div class="menu-item-info">
-              <h4>Espol&ograve;n Watermelon Silver Palomas Margarita</h4>
-              <p>Espol&ograve;n silver tequila, Oasis watermelon, Oasis margarita, pink grapefruit. Shaken &amp; refreshing.</p>
-            </div>
-            <div class="menu-item-price">
-              <span>$20</span>
-            </div>
-          </div>
-          <div class="menu-item">
-            <div class="menu-item-info">
-              <h4>Champagne Margarita</h4>
-              <p>Altos silver tequila, Oasis ultimate margarita, topped with champagne. Nice &amp; fizzy.</p>
+              <h4>Altos Champagne Margarita</h4>
+              <p>Altos silver tequila and margarita mix with a sparkling Champagne finish.</p>
             </div>
             <div class="menu-item-price">
               <span>$18</span>
@@ -247,12 +258,12 @@
           <h3>Martinis</h3>
           <div class="line"></div>
         </div>
-        <p class="menu-category-note">2-4-1 does not apply.</p>
+        <p class="menu-category-note">Not included in 2-for-1.</p>
         <div class="menu-items">
           <div class="menu-item">
             <div class="menu-item-info">
-              <h4>Grape Cosmopolitan</h4>
-              <p>Three Olives grape vodka, triple sec, sour, lime. Shaken.</p>
+              <h4>The Nanny&rsquo;s Night Off</h4>
+              <p>Vanilla vodka, Kahlúa, Baileys Irish Cream, fresh espresso and decadent salted caramel.</p>
             </div>
             <div class="menu-item-price">
               <span>$18</span>
@@ -260,8 +271,8 @@
           </div>
           <div class="menu-item">
             <div class="menu-item-info">
-              <h4>Stoli Pineapple Kamikaze-Tini</h4>
-              <p>Stoli Crush pineapple vodka, pineapple juice, splash of sour &amp; lime. Shaken &amp; delish.</p>
+              <h4>Grape Cosmopolitan</h4>
+              <p>Three Olives grape vodka, triple sec, sour mix and lime.</p>
             </div>
             <div class="menu-item-price">
               <span>$18</span>
@@ -270,7 +281,7 @@
           <div class="menu-item">
             <div class="menu-item-info">
               <h4>Ultimate Espresso Martini</h4>
-              <p>Three Olives espresso vodka, cr&egrave;me de cacao, Island Oasis cappuccino, splash of ice cream to make it dreamy &amp; delicious. Shaken &amp; frothy.</p>
+              <p>Three Olives espresso vodka, crème de cacao, cappuccino mix and creamy ice cream.</p>
             </div>
             <div class="menu-item-price">
               <span>$18</span>
@@ -278,44 +289,8 @@
           </div>
           <div class="menu-item">
             <div class="menu-item-info">
-              <h4>Tropical Mango-Tini</h4>
-              <p>Absolut vodka, Island Oasis mango pur&eacute;e, splash of sour, lime &amp; shaken</p>
-            </div>
-            <div class="menu-item-price">
-              <span>$18</span>
-            </div>
-          </div>
-          <div class="menu-item">
-            <div class="menu-item-info">
-              <h4>Stoli Blueberry Pomegranate-Tini</h4>
-              <p>Stoli blueberry vodka, Island Oasis fresh fruit blueberry pomegranate, splash of sour, lime. Berry good.</p>
-            </div>
-            <div class="menu-item-price">
-              <span>$18</span>
-            </div>
-          </div>
-          <div class="menu-item">
-            <div class="menu-item-info">
-              <h4>Espresso Dark Martini</h4>
-              <p>Three Olives espresso vodka, Absolut vanilla vodka, cr&egrave;me de cacao, Oasis cappuccino, splash of ice cream. Shaken &amp; amazing.</p>
-            </div>
-            <div class="menu-item-price">
-              <span>$18</span>
-            </div>
-          </div>
-          <div class="menu-item">
-            <div class="menu-item-info">
-              <h4>Absolut Tabasco-Tini</h4>
-              <p>Absolut Tabasco vodka, Altos silver tequila, bloody mary mix. Best of both worlds in one.</p>
-            </div>
-            <div class="menu-item-price">
-              <span>$18</span>
-            </div>
-          </div>
-          <div class="menu-item">
-            <div class="menu-item-info">
-              <h4>Alibi Stoli Flirtini</h4>
-              <p>Stoli Crush pineapple vodka, champagne, splash of pineapple juice, garnished with a cherry</p>
+              <h4>Dark Chocolate Espresso Martini</h4>
+              <p>Three Olives espresso vodka, Absolut Vanilla, crème de cacao, Baileys and rich cappuccino.</p>
             </div>
             <div class="menu-item-price">
               <span>$18</span>
@@ -324,16 +299,7 @@
           <div class="menu-item">
             <div class="menu-item-info">
               <h4>Pistachio Ice Cream-Tini</h4>
-              <p>Absolut vanilla vodka, amaretto, Baileys Irish Cream, chocolate liqueur, Oasis ice cream, splash of blue cura&ccedil;ao</p>
-            </div>
-            <div class="menu-item-price">
-              <span>$18</span>
-            </div>
-          </div>
-          <div class="menu-item">
-            <div class="menu-item-info">
-              <h4>Keylime-Tini</h4>
-              <p>Keylime cream liqueur, Absolut vanilla vodka, Island Oasis ice cream, Trader Vic&rsquo;s white chocolate. Shaken to perfection.</p>
+              <p>Absolut Vanilla, amaretto, Baileys, white chocolate liqueur and ice cream with a silky, nutty finish.</p>
             </div>
             <div class="menu-item-price">
               <span>$18</span>
@@ -342,7 +308,7 @@
           <div class="menu-item">
             <div class="menu-item-info">
               <h4>Ultimate Lychee-Tini</h4>
-              <p>Premium lychee Haiken liqueur, Absolut vanilla vodka, splash of sour, lime, splash of blue cura&ccedil;ao. Simply heaven.</p>
+              <p>Lychee liqueur, Absolut Vanilla, sour mix, lime and a splash of blue curaçao.</p>
             </div>
             <div class="menu-item-price">
               <span>$19</span>
@@ -351,7 +317,7 @@
           <div class="menu-item">
             <div class="menu-item-info">
               <h4>Georgia Peach-Tini</h4>
-              <p>Absolut vodka, Oasis peach pur&eacute;e, splash of sour, lime. Shaken, not stirred.</p>
+              <p>Absolut vodka, peach purée, sour mix and lime.</p>
             </div>
             <div class="menu-item-price">
               <span>$18</span>
@@ -359,17 +325,8 @@
           </div>
           <div class="menu-item">
             <div class="menu-item-info">
-              <h4>Watermelon-Tini</h4>
-              <p>Absolut vodka, Island Oasis watermelon, splash of sour, lime. Shaken &amp; delicious.</p>
-            </div>
-            <div class="menu-item-price">
-              <span>$18</span>
-            </div>
-          </div>
-          <div class="menu-item">
-            <div class="menu-item-info">
-              <h4>Coconut Espresso-Tini</h4>
-              <p>Three Olives espresso vodka, cr&egrave;me de cacao, Oasis pi&ntilde;a colada, ice cream, cappuccino</p>
+              <h4>Coconut Mocha Espresso-Tini</h4>
+              <p>Three Olives espresso vodka, crème de cacao, coconut and creamy ice cream.</p>
             </div>
             <div class="menu-item-price">
               <span>$18</span>
@@ -383,12 +340,30 @@
           <h3>Signature Cocktails</h3>
           <div class="line"></div>
         </div>
-        <p class="menu-category-note">2-4-1 does not apply.</p>
+        <p class="menu-category-note">Not included in 2-for-1.</p>
         <div class="menu-items">
           <div class="menu-item">
             <div class="menu-item-info">
               <h4>Tito&rsquo;s Passion Fruit Smash</h4>
-              <p>Tito&rsquo;s Handmade vodka, Island Oasis passion fruit pur&eacute;e, Starry, agave, splash of Island Oasis margarita, topped with champagne</p>
+              <p>Tito&rsquo;s Handmade Vodka, passion fruit, Sprite, agave and margarita mix, finished with Champagne.</p>
+            </div>
+            <div class="menu-item-price">
+              <span>$18</span>
+            </div>
+          </div>
+          <div class="menu-item">
+            <div class="menu-item-info">
+              <h4>The Spoiled Heiress</h4>
+              <p>Pineapple vodka, lychee liqueur, tropical pineapple juice and fresh lime.</p>
+            </div>
+            <div class="menu-item-price">
+              <span>$18</span>
+            </div>
+          </div>
+          <div class="menu-item">
+            <div class="menu-item-info">
+              <h4>The Pink Pony</h4>
+              <p>Malibu Pink, pineapple juice, passion fruit and fresh lime, finished with a splash of Sprite.</p>
             </div>
             <div class="menu-item-price">
               <span>$18</span>
@@ -397,43 +372,25 @@
           <div class="menu-item">
             <div class="menu-item-info">
               <h4>Aperol Spritz</h4>
-              <p>Aperol, champagne, club soda, garnished with oranges</p>
+              <p>Aperol, Champagne, sparkling club soda and orange.</p>
             </div>
             <div class="menu-item-price">
-              <span>$19</span>
+              <span>$18</span>
             </div>
           </div>
           <div class="menu-item">
             <div class="menu-item-info">
-              <h4>Pineapple Upside Down Cake</h4>
-              <p>Stoli Crush pineapple vodka, Stoli vanilla vodka, Island Oasis ice cream, Trader Vic&rsquo;s white chocolate, pineapple juice, splash of grenadine</p>
+              <h4>Alibi Signature Mai Tai</h4>
+              <p>Bacardi rum, amaretto, tropical pineapple, sour mix and grenadine.</p>
             </div>
             <div class="menu-item-price">
-              <span>$17</span>
-            </div>
-          </div>
-          <div class="menu-item">
-            <div class="menu-item-info">
-              <h4>Malibu Pink Mai Tai</h4>
-              <p>Malibu Pink, hints of guava, pineapple, coconut, peach liqueur, splash of pineapple juice, lemonade. Pink is in.</p>
-            </div>
-            <div class="menu-item-price">
-              <span>$17</span>
-            </div>
-          </div>
-          <div class="menu-item">
-            <div class="menu-item-info">
-              <h4>Key West Rum Runner</h4>
-              <p>Bacardi rum, black raspberry brandy, Island Oasis rum runner, banana, blended, grenadine</p>
-            </div>
-            <div class="menu-item-price">
-              <span>$17</span>
+              <span>$20</span>
             </div>
           </div>
           <div class="menu-item">
             <div class="menu-item-info">
               <h4>Watermelon Oasis Sangria</h4>
-              <p>Tito&rsquo;s vodka, Oasis watermelon pur&eacute;e, Oasis ultimate sangria, red wine. Shaken.</p>
+              <p>Tito&rsquo;s Handmade Vodka, watermelon purée, raspberry, sangria and red wine.</p>
             </div>
             <div class="menu-item-price">
               <span>$18</span>
@@ -441,44 +398,8 @@
           </div>
           <div class="menu-item">
             <div class="menu-item-info">
-              <h4>Lychee Pineapple Blitz</h4>
-              <p>Stoli Crush pineapple vodka, premium lychee liqueur, Trader Vic&rsquo;s white chocolate, pineapple juice &amp; splash of cranberry</p>
-            </div>
-            <div class="menu-item-price">
-              <span>$18</span>
-            </div>
-          </div>
-          <div class="menu-item">
-            <div class="menu-item-info">
-              <h4>Hurricane Passion Fruit 2.0</h4>
-              <p>Bacardi silver rum, spiced rum, Island Oasis fresh passion fruit, orange juice, splash of lime, grenadine</p>
-            </div>
-            <div class="menu-item-price">
-              <span>$17</span>
-            </div>
-          </div>
-          <div class="menu-item">
-            <div class="menu-item-info">
-              <h4>Black Raspberry Sangria</h4>
-              <p>Bacardi silver rum, black raspberry brandy, red wine, Island Oasis ultimate sangria. Shaken &amp; tasty.</p>
-            </div>
-            <div class="menu-item-price">
-              <span>$17</span>
-            </div>
-          </div>
-          <div class="menu-item">
-            <div class="menu-item-info">
-              <h4>Ptown Blitz</h4>
-              <p>Stoli blueberry vodka, rum, gin, triple sec, splash of blueberry pomegranate pur&eacute;e, sour, lime</p>
-            </div>
-            <div class="menu-item-price">
-              <span>$17</span>
-            </div>
-          </div>
-          <div class="menu-item">
-            <div class="menu-item-info">
-              <h4>Cherry Sangria Fizz</h4>
-              <p>Three Olives cherry vodka, Island Oasis sangria, topped with champagne</p>
+              <h4>Passion Fruit Hurricane</h4>
+              <p>Bacardi silver and spiced rums, tropical mango, passion fruit, orange, lime and grenadine.</p>
             </div>
             <div class="menu-item-price">
               <span>$17</span>
@@ -489,36 +410,36 @@
 
       <div class="menu-category" id="zero-alc">
         <div class="menu-category-header">
-          <h3>Zero Alc-Tails 0%</h3>
+          <h3>Zero-Proof Cocktails</h3>
           <div class="line"></div>
         </div>
-        <p class="menu-category-note">2-4-1 does not apply.</p>
+        <p class="menu-category-note">Not included in 2-for-1.</p>
         <div class="menu-items">
           <div class="menu-item">
             <div class="menu-item-info">
-              <h4>The Best Zero Alc Pi&ntilde;a Colada</h4>
-              <p>Oasis pi&ntilde;a colada, ice cream, pineapple juice. Blended yum.</p>
+              <h4>Zero-Proof Coconut Colada</h4>
+              <p>Creamy piña colada, ice cream and tropical pineapple, blended until smooth.</p>
             </div>
             <div class="menu-item-price">
-              <span>$14</span>
+              <span>$13</span>
             </div>
           </div>
           <div class="menu-item">
             <div class="menu-item-info">
-              <h4>Pineapple Ginger Chili Spritz</h4>
-              <p>Pineapple juice, fresh lime juice, fresh jalape&ntilde;o peppers, ginger beer, splash of soda, Taj&iacute;n rim. Refreshing and slightly spicy.</p>
+              <h4>Spicy Pineapple Ginger Spritz</h4>
+              <p>Pineapple, lime, jalapeño and ginger beer, finished with a chili rim.</p>
             </div>
             <div class="menu-item-price">
-              <span>$14</span>
+              <span>$12</span>
             </div>
           </div>
           <div class="menu-item">
             <div class="menu-item-info">
               <h4>Watermelon Basil Spritz</h4>
-              <p>Oasis watermelon pur&eacute;e, fresh basil, fresh limes squeezed, soda water. Refreshing.</p>
+              <p>Watermelon, fresh basil, lime and sparkling soda.</p>
             </div>
             <div class="menu-item-price">
-              <span>$14</span>
+              <span>$12</span>
             </div>
           </div>
         </div>
@@ -526,15 +447,15 @@
 
       <div class="menu-category" id="frozen">
         <div class="menu-category-header">
-          <h3>Frozen Drinks</h3>
+          <h3>Frozen Indulgences</h3>
           <div class="line"></div>
         </div>
-        <p class="menu-category-note">2-4-1 does not apply.</p>
+        <p class="menu-category-note">Not included in 2-for-1.</p>
         <div class="menu-items">
           <div class="menu-item">
             <div class="menu-item-info">
-              <h4>The Best Frozen Pi&ntilde;a Colada Ever</h4>
-              <p>Malibu coconut rum, Island Oasis pi&ntilde;a colada, Island Oasis ice cream, white chocolate liqueur, pineapple juice, blended to yumminess &amp; topped with a cherry</p>
+              <h4>The Best Frozen Piña Colada Ever</h4>
+              <p>Malibu coconut rum, piña colada, creamy ice cream, white chocolate liqueur and tropical pineapple.</p>
             </div>
             <div class="menu-item-price">
               <span>$18</span>
@@ -542,17 +463,8 @@
           </div>
           <div class="menu-item">
             <div class="menu-item-info">
-              <h4>Amazing Frozen Passion Fruit Coconut Colada</h4>
-              <p>Malibu coconut rum, Island Oasis passion fruit, pi&ntilde;a colada, pineapple juice</p>
-            </div>
-            <div class="menu-item-price">
-              <span>$18</span>
-            </div>
-          </div>
-          <div class="menu-item">
-            <div class="menu-item-info">
-              <h4>Frozen Coco Banana Cabana</h4>
-              <p>Island Oasis fresh fruit banana, pi&ntilde;a colada, splash of ice cream, Malibu coconut, Bacardi rum, banana liqueur. Blended &amp; yummy.</p>
+              <h4>Frozen Passion Fruit Colada</h4>
+              <p>Malibu coconut rum, tropical passion fruit, piña colada and pineapple.</p>
             </div>
             <div class="menu-item-price">
               <span>$18</span>
@@ -561,7 +473,7 @@
           <div class="menu-item">
             <div class="menu-item-info">
               <h4>Frozen Chocolate Cappuccino Mudslide</h4>
-              <p>360 chocolate vodka, Absolut vanilla vodka, Three Olives espresso vodka, white chocolate liqueur, chocolate syrup, Island Oasis cappuccino. Blended, just out of this world.</p>
+              <p>360 Chocolate Vodka, Absolut Vanilla, espresso vodka, white chocolate liqueur, cappuccino and ice cream.</p>
             </div>
             <div class="menu-item-price">
               <span>$18</span>
@@ -569,17 +481,8 @@
           </div>
           <div class="menu-item">
             <div class="menu-item-info">
-              <h4>Frozen Espresso Banana Chino</h4>
-              <p>Island Oasis fresh fruit banana, Island Oasis cappuccino, Three Olives espresso vodka, banana liqueur. Blended to perfection, just dreamy &amp; delicious.</p>
-            </div>
-            <div class="menu-item-price">
-              <span>$18</span>
-            </div>
-          </div>
-          <div class="menu-item">
-            <div class="menu-item-info">
-              <h4>Frozen Fruit Supreme Daiquiri</h4>
-              <p>Island Oasis fresh fruit (choose one): strawberry, passion fruit, mango, banana, blueberry pomegranate or watermelon, with Bacardi silver rum</p>
+              <h4>Frozen Tropical Daiquiri</h4>
+              <p>Bacardi silver rum blended with choice of strawberry, passion fruit, mango, banana, blueberry, pomegranate or watermelon.</p>
             </div>
             <div class="menu-item-price">
               <span>$18</span>
@@ -588,6 +491,69 @@
         </div>
       </div>
 
+      <div class="menu-category" id="beer-wine">
+        <div class="menu-category-header">
+          <h3>Beer, Wine &amp; Spirits</h3>
+          <div class="line"></div>
+        </div>
+        <p class="menu-category-note">Ask your bartender for prices. † Not included in the 2-for-1 promotion.</p>
+        <div class="menu-items">
+          <div class="menu-item">
+            <div class="menu-item-info">
+              <h4>Draft Beer</h4>
+              <p>Blue Moon, Stella Artois, Heineken, Modelo, Miller Lite, Goose Island IPA, Bud Light, Samuel Adams Seasonal</p>
+            </div>
+          </div>
+          <div class="menu-item">
+            <div class="menu-item-info">
+              <h4>12 oz Bottles</h4>
+              <p>Corona, Modelo, Modelo Negra, Corona Non-Alcoholic, Heineken 0.0</p>
+            </div>
+          </div>
+          <div class="menu-item">
+            <div class="menu-item-info">
+              <h4>16 oz Aluminum Bottles</h4>
+              <p>Bud Light, Budweiser, Michelob Ultra, Coors Light</p>
+            </div>
+          </div>
+          <div class="menu-item">
+            <div class="menu-item-info">
+              <h4>White Wines</h4>
+              <p>Barefoot Chardonnay, Barefoot Pinot Grigio, Barefoot Sauvignon Blanc</p>
+            </div>
+          </div>
+          <div class="menu-item">
+            <div class="menu-item-info">
+              <h4>Red Wines</h4>
+              <p>Barefoot Cabernet Sauvignon, Barefoot Pinot Noir, Barefoot Merlot, Columbia Crest Cabernet Sauvignon †</p>
+            </div>
+          </div>
+          <div class="menu-item">
+            <div class="menu-item-info">
+              <h4>Rosé &amp; Sparkling</h4>
+              <p>Barefoot Rosé, Champagne †</p>
+            </div>
+          </div>
+          <div class="menu-item">
+            <div class="menu-item-info">
+              <h4>Non-Alcoholic Wine</h4>
+              <p>Serena Sauvignon Blanc, Serena Rosé</p>
+            </div>
+          </div>
+          <div class="menu-item">
+            <div class="menu-item-info">
+              <h4>Featured Spirits</h4>
+              <p>Altos Tequila, Three Olives Espresso Vodka, Absolut Vodka, Malibu Pink, Tito&rsquo;s Handmade Vodka, Espolòn Tequila, Fireball, Jack Daniel&rsquo;s</p>
+            </div>
+          </div>
+          <div class="menu-item">
+            <div class="menu-item-info">
+              <h4>Sparkling Water</h4>
+              <p>S.Pellegrino</p>
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
   </section>
 
