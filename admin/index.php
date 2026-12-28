@@ -5,7 +5,7 @@
  * One place for everything the team looks at and controls:
  *   Guests          orders, reservations, contact messages, newsletter sign-ups
  *   Chat assistant  conversations, insights, what the assistant knows
- *   Website         menu & food, Happy Hour, store settings
+ *   Website         menu & food, Small Bites, store settings
  *   System          who changed what (activity log)
  *
  *   /admin/?page=orders              a section

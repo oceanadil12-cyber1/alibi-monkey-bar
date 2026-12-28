@@ -65,7 +65,7 @@ function admin_page_activity(): void
         . '<label class="check"><input type="checkbox" name="alert_signins" value="1" ' . (!empty($s['signins']) ? 'checked' : '') . '> Also email sign-ins, sign-outs and wrong passwords</label>'
         . '<label class="check"><input type="checkbox" name="alert_kitchen" value="1" ' . (!empty($s['kitchen']) ? 'checked' : '') . '> Also email kitchen display and waiter actions</label>'
         . '</div>'
-        . '<p class="muted">Menu, prices, Happy Hour, reservations, orders, messages, events, performers, settings and password changes are emailed as they happen, each listing exactly what changed. '
+        . '<p class="muted">Menu, prices, Small Bites, reservations, orders, messages, events, performers, settings and password changes are emailed as they happen, each listing exactly what changed. '
         . ($to !== '' ? 'Alerts currently go to <b>' . h($to) . '</b>.' : 'No address is set yet, so nothing is sent.') . ' Leave the address blank to use the restaurant\'s notification email.</p>'
         // Save first: pressing Enter in the address box uses the first button.
         . '<div class="bar">' . btn_submit('Save alert settings', 'primary', 'op', 'alerts', 'check') . btn_submit('Send a test alert', '', 'op', 'alert-test', 'mail') . '</div></form>');

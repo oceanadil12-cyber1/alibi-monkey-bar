@@ -130,12 +130,12 @@ function chat_suggestions(string $question, string $reply, array $topics, array 
         if (preg_match('/\b(recommend|popular|suggest|what.s good|favorite|favourit)\b/', $q)) {
             array_push($pool, "I'll order the wings", "I'll have a burger", 'Browse the full menu');
         } else {
-            array_push($pool, 'Browse the full menu', "What's popular?", 'What are the Happy Hour deals?');
+            array_push($pool, 'Browse the full menu', "What's popular?", "What's in Small Bites?");
         }
     }
-    if (in_array('drinks', $topics, true)) array_push($pool, 'What are the Happy Hour deals?', "What's on tonight?");
+    if (in_array('drinks', $topics, true)) array_push($pool, "What's in Small Bites?", "What's on tonight?");
     if (preg_match('/\b(not sure|please call|give us a call)\b/', $r)) $pool[] = 'Talk to a person';
-    array_push($pool, "What's on tonight?", 'Can I book a table?', 'What are the Happy Hour deals?');
+    array_push($pool, "What's on tonight?", 'Can I book a table?', "What's in Small Bites?");
 
     // Not what was just asked, no repeats.
     $out = [];

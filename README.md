@@ -162,8 +162,8 @@ the order.
 | <img src="docs/screenshots/admin/chat-settings.webp" alt="Chat settings"> | <img src="docs/screenshots/admin/events.webp" alt="Events"> |
 | **Performers** | **Menu & food** |
 | <img src="docs/screenshots/admin/performers.webp" alt="Performers"> | <img src="docs/screenshots/admin/menu.webp" alt="Menu and food"> |
-| **Happy Hour** | **Store settings** |
-| <img src="docs/screenshots/admin/happy-hour.webp" alt="Happy Hour"> | <img src="docs/screenshots/admin/settings.webp" alt="Store settings"> |
+| **Small Bites** | **Store settings** |
+| <img src="docs/screenshots/admin/happy-hour.webp" alt="Small Bites"> | <img src="docs/screenshots/admin/settings.webp" alt="Store settings"> |
 | **Activity log** | **Team accounts** |
 | <img src="docs/screenshots/admin/activity.webp" alt="Activity log"> | <img src="docs/screenshots/admin/users.webp" alt="Team accounts"> |
 | **Change password** | **On a phone** |
@@ -271,7 +271,7 @@ host (cPanel or similar), create `api/config.php`, and turn on HTTPS.
 | Page | Address | Highlights |
 | --- | --- | --- |
 | Home | `index.html` | Hero slider, upcoming-events slider, awards, Google reviews, Instagram |
-| Menu & ordering | `menu.html` | Live Square menu, Happy Hour, cart, pickup/delivery, tips, payment |
+| Menu & ordering | `menu.html` | Live Square menu, Small Bites, cart, pickup/delivery, tips, payment |
 | Events | `events.html` | Weekly lineup with day tabs (opens on today) |
 | Entertainment | `entertainment.html` | Shows and performers |
 | Performers | `performers.html` | Performer profiles (managed in the admin) |
@@ -429,7 +429,7 @@ behaviour are set in Admin → **Chat settings**.
 | --- | --- | --- |
 | Hours, policies, reservations, private events, FAQs | `data/chatbot-knowledge.md` | Admin → Knowledge (or edit the file) |
 | Weekly show lineup | Events | Admin → Events |
-| Happy Hour and drinks | Happy Hour menu | Admin → Happy Hour |
+| Small Bites and drinks | Small Bites menu | Admin → Small Bites |
 | Food menu, prices, pickup/delivery | Square + admin changes | Square, Admin → Menu & food |
 | Current time and tonight's shows | Injected per request | Automatic |
 
@@ -505,7 +505,7 @@ on phones, tablets and foldables too, and every setting has an **(i)** help tip
 | **Events** | Add weekly or one-night events with a poster (a size guide and cropping editor), host, description and tags, then publish them to the Events page and the home page slider |
 | **Performers** | The performer profiles shown on the website |
 | **Menu & food** | Hide items, change prices (with the "Last price" before each change), pickup-only or delivery-only, delivery surcharge, prep time, edit descriptions and options, add your own dishes, and **schedule specials** to show only on chosen days, times or dates |
-| **Happy Hour** | The Happy Hour menu ("Add a new item", "Last price"), its times and days, and the scrolling ticker |
+| **Small Bites** | The Small Bites on the menu (prices are changed in Menu & food) and the scrolling ticker on/off |
 | **Store settings** | Business details, hours, delivery area and fees, Take Away and Delivery on/off |
 | **Activity log** *(admins)* | Who signed in and exactly what they changed ("Wings: price $6.99 → $7.49"), with the username, a filter by person, and optional email alerts for every change |
 | **Team accounts** *(admins)* | Add, edit, switch off or delete team members, set their role, reset passwords |
@@ -601,7 +601,7 @@ alibi-monkey-bar/
 │   ├── chat-log.php       Chat logging to the database
 │   ├── chat-insights.php  Analytics: topic/food/show/time breakdowns from logs
 │   ├── chats.php          Old chat-history address; forwards to admin/
-│   ├── happy-hour.php     Happy Hour data read/write
+│   ├── happy-hour.php     Small Bites data read/write
 │   ├── contact.php        POST — contact and reservation forms
 │   ├── subscribe.php      POST — newsletter sign-up (database + Square Customers)
 │   ├── cache/             Auto-created: menu cache, rate-limit counters

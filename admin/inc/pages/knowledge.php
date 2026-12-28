@@ -112,7 +112,7 @@ function admin_page_knowledge(): void
                 . btn_submit('Save', 'primary', '', '', 'check') . '</div></form>')
         . '</div><div class="stack">'
         .   card('Questions it couldn\'t answer', '<p class="muted small">From the last 30 days of chats. Add the missing facts on the left.</p>' . $quotes)
-        .   card('Good to know', '<ul class="tips"><li>The assistant <b>already reads</b> the weekly lineup, the food menu and prices, and Happy Hour on its own. Don\'t copy those in here.</li>'
+        .   card('Good to know', '<ul class="tips"><li>The assistant <b>already reads</b> the weekly lineup, the food menu and prices, and Small Bites on its own. Don\'t copy those in here.</li>'
                 . '<li>Lines between <code>&lt;!--</code> and <code>--&gt;</code> are notes for you; the assistant ignores them.</li>'
                 . '<li>Short, factual sentences work best.</li></ul>')
         .   ($versions !== '' ? card('Earlier versions', '<ul class="linklist versions">' . $versions . '</ul>') : '')

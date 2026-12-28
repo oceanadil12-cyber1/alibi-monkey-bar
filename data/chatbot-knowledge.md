@@ -7,7 +7,7 @@
 
   The chat ALSO reads these automatically, so don't copy them in here:
     - the food menu and prices (live from Square, same as the Menu page)
-    - Happy Hour and the drinks list (from menu.html)
+    - Small Bites (from the food menu) and the drinks list (from menu.html)
     - the weekly show lineup (from events.html)
 
   (The .htaccess file stops .md files from being downloaded, so this stays private.)
@@ -48,8 +48,8 @@
 - Non-alcoholic Zero-Proof Cocktails are available at the bar.
 - Drinks are ordered at the bar and are not sold online.
 
-## Happy hour and drink deals
-- Happy Hour every day 4:00 PM to 6:45 PM (food specials are on the Menu page).
+## Small Bites and drink deals
+- Small Bites ("Big flavor. Small plates.") replaced the Happy Hour menu. They are on the Menu page.
 - 2-for-1 drinks until 8 PM, plus nightly drink specials that go with the shows (see the lineup). 2-4-1 does not apply to the signature cocktails on the menu.
 
 ## Reservations
@@ -83,7 +83,7 @@
 - Download the Team Member Application on the Contact page (/contact.html), fill it in and bring it to 2266 Wilton Drive.
 
 ## Useful pages
-- Menu, Happy Hour and drinks: /menu.html (the printed "Alibi New 2027 Menu" and "Small Bites New Menu 2027" open as PDFs from /menu.html#printed-menus)
+- Menu, Small Bites and drinks: /menu.html (the printed "Alibi New 2027 Menu" and "Small Bites New Menu 2027" open as PDFs from /menu.html#printed-menus)
 - Weekly lineup: /events.html
 - Entertainment: /entertainment.html
 - Dancers: /dancers.html

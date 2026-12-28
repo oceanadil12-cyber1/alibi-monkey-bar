@@ -18,12 +18,12 @@ const CHAT_SETTINGS_DEFAULTS = [
     'bubble'      => 'Hi! Need a table or food? Ask me.',
     'title'       => 'Ask the Alibi',
     'status'      => 'Online now · virtual assistant',
-    'welcome'     => "I'm the Alibi's virtual assistant. I can help you order food, check tonight's shows, find Happy Hour deals, book a table or plan a private event.",
+    'welcome'     => "I'm the Alibi's virtual assistant. I can help you order food, check tonight's shows, find Small Bites, book a table or plan a private event.",
     'logo'        => '',        // images/chat/... ; empty = the Alibi logo
     'gate'        => 'email',   // email (required, name optional) | optional (can skip) | off
     'gatePhone'   => 'off',     // off | optional | required
     'gateText'    => "Before we start, what's your email? We'll use it to follow up if you'd like. Your name is optional.",
-    'suggestions' => ['Show me the menu', "What's on tonight?", 'What are the Happy Hour deals?', 'How do I book a table?'],
+    'suggestions' => ['Show me the menu', "What's on tonight?", "What's in Small Bites?", 'How do I book a table?'],
     'phone'       => '(954) 565-2526',
     'hours'       => 'Open every day, 11 AM to 2 AM',
     'notice'      => 'AI assistant. Chats are saved so our team can follow up.',

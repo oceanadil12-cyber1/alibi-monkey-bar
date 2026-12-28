@@ -31,7 +31,7 @@ const ADMIN_NAV = [
         ['events', 'Events', 'music'],
         ['performers', 'Performers', 'users'],
         ['menu', 'Menu & food', 'list'],
-        ['happy-hour', 'Happy Hour', 'glass'],
+        ['happy-hour', 'Small Bites', 'glass'],
         ['settings', 'Store settings', 'sliders'],
     ]],
     ['System', [

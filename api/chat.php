@@ -6,7 +6,7 @@
  * → { "ok": true, "reply": "..." }
  *
  * The assistant answers from data/chatbot-knowledge.md plus the live food menu
- * (Square, via menu.php), the Happy Hour and drinks on menu.html and the weekly
+ * (via menu.php), the Small Bites and the drinks on menu.html and the weekly
  * lineup on events.html, so it never needs a second copy of those.
  *
  * config 'chat_provider' picks the AI:
@@ -134,19 +134,15 @@ function menu_items(DOMXPath $x, DOMNode $block): string
     return $out;
 }
 
-/** The Happy Hour menu, from the editable settings (api/happy-hour.php). */
-function happy_hour_facts(): string
+/** The Small Bites, short enough to go with every question (they replaced Happy Hour). */
+function small_bites_facts(): string
 {
     require_once __DIR__ . '/happy-hour.php';
-    $hh = happy_hour_public();
-    if (!$hh['enabled'] || (!$hh['items'] && !$hh['sides'])) return '';
-    $out = "## Happy Hour menu ({$hh['timeLabel']} only; dine-in specials, on /menu.html#happy-hour)\n"
-        . "These are special Happy Hour prices and portions. At other times the regular food menu prices apply. When asked a price, give the regular price first, then mention the Happy Hour deal if there is one.\n";
-    foreach ($hh['items'] as $i) {
-        $out .= '- ' . $i['name'] . ': $' . ltrim($i['price'], '$') . ($i['desc'] !== '' ? '. ' . $i['desc'] : '') . "\n";
-    }
-    foreach ($hh['sides'] as $s) $out .= '- ' . $s['name'] . ': $' . ltrim($s['price'], '$') . "\n";
-    return $out;
+    $items = small_bites_public()['items'];
+    if (!$items) return '';
+    return "## Small Bites (on /menu.html#small-bites, can be ordered online)\n"
+        . "The Happy Hour menu has been replaced by Small Bites. If a guest asks about Happy Hour, say so and offer the Small Bites; never quote old Happy Hour prices or times.\n"
+        . implode("\n", array_map(fn($i) => "- $i[name]: $i[price]", $items)) . "\n";
 }
 
 /** The drinks list from menu.html. */
@@ -239,7 +235,7 @@ const CHAT_TOPICS = [
         'martes', 'miércoles', 'miercoles', 'jueves', 'viernes', 'sábado', 'sabado', 'domingo', 'mañana', 'musica', 'música', 'fiesta'],
     'drinks' => ['drink', 'cocktail', 'margarita', 'martini', 'tini', 'beer', 'wine', 'vodka', 'tequila', 'rum', 'whisk', 'gin', 'frozen', 'sangria',
         'spritz', 'colada', 'daiquiri', 'mojito', 'paloma', 'alcohol', 'booze', 'shot', 'bebida', 'trago', 'cerveza', 'vino', 'coctel', 'cóctel'],
-    'food'   => ['food', 'eat', 'menu', 'hungry', 'starving', 'dish', 'kitchen', 'price', 'cost', 'how much', 'cheap', 'affordable', 'burger', 'wing', 'salad', 'taco', 'nacho',
+    'food'   => ['happy hour', 'bite', 'food', 'eat', 'menu', 'hungry', 'starving', 'dish', 'kitchen', 'price', 'cost', 'how much', 'cheap', 'affordable', 'burger', 'wing', 'salad', 'taco', 'nacho',
         'sandwich', 'pizza', 'flatbread', 'chicken', 'beef', 'pork', 'fish', 'shrimp', 'mahi', 'tuna', 'steak', 'rice', 'fries', 'side', 'dessert',
         'cake', 'appetizer', 'starter', 'snack', 'entree', 'main course', 'vegan', 'vegetarian', 'veggie', 'gluten', 'allerg', 'nut', 'dairy', 'spicy',
         'order', 'deliver', 'pickup', 'pick up', 'takeout', 'take out', 'carry out', 'to go', 'lunch', 'dinner', 'supper', 'soda',
@@ -261,7 +257,7 @@ function chat_topics(array $messages): array
 }
 
 /**
- * The system prompt: rules, the hand-written facts and Happy Hour always, plus
+ * The system prompt: rules, the hand-written facts and Small Bites always, plus
  * the lineup, drinks and food lists when the question needs them ($topics;
  * null = everything). Identical questions get an identical prompt, so the AI
  * can cache it.
@@ -275,7 +271,7 @@ function chat_system_prompt(?array $topics = null): string
     $names = ['lineup' => 'the weekly show lineup', 'drinks' => 'the drinks list', 'food' => 'the food menu and prices'];
     return CHAT_RULES . "\n\n# Facts about the bar\n\n" . implode("\n\n", array_filter([
         $facts,
-        happy_hour_facts(),
+        small_bites_facts(),
         $has('lineup') ? lineup_facts() : '',
         $has('drinks') ? drinks_facts() : '',
         $has('food') ? food_facts() : '',
@@ -319,7 +315,7 @@ You can put dishes from the food menu into the guest's online order with the add
 - "I want something light / a snack": Suggest something from Small Bites, Edamame, a salad or a flatbread.
 - "Something for a group / to share": Suggest Mucho Nachos, Alibi's Famous Wings (8 or 12), Alibi Signature Fries or a few Small Plates.
 - "I'm vegetarian / vegan": Point out vegetarian and vegan options from the menu (salads, Edamame, the Garden Vegetable or Margherita Flatbread, Chips & Salsa); there is no veggie burger, and for strict diets tell them to check with the staff.
-- "What's cheap / affordable?": Mention Happy Hour deals if it's 4 to 6:45 PM, and point to the lower-priced items.
+- "What's cheap / affordable?": Point to Small Bites ($5 to $12) and the other lower-priced items.
 - Delivery questions: the guest enters their address at checkout. Mention delivery ZIP codes and minimums from the ordering facts above.
 TXT;
 
@@ -330,7 +326,7 @@ TXT;
 const CHAT_REMINDERS = <<<'TXT'
 # Most important
 - Only help with the Alibi. For anything else (poems, stories, jokes, general knowledge, homework, code), reply in one sentence that you can only help with questions about the Alibi, and write nothing else.
-- Prices: always give the regular menu price. Happy Hour prices apply only 4:00-6:45 PM; mention them only as an extra.
+- Prices: always give the menu price. There is no Happy Hour menu any more; Small Bites replaced it.
 - Groups of 8 or more: ask them to call (954) 565-2526.
 - Say "tonight" only for the shows listed as tonight's shows in the website note. For any other day, name the day.
 - Only state facts written above. If they don't answer the question, say you're not sure and suggest calling.

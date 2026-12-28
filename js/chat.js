@@ -23,10 +23,10 @@
   const CFG = Object.assign({
     enabled: true, position: 'right', button: 'Ask us', autoOpen: 'smart', autoDelay: 3,
     bubble: 'Hi! Need a table or food? Ask me.', title: 'Ask the Alibi', status: 'Online now · virtual assistant',
-    welcome: "I'm the Alibi's virtual assistant. I can help you order food, check tonight's shows, find Happy Hour deals, book a table or plan a private event.",
+    welcome: "I'm the Alibi's virtual assistant. I can help you order food, check tonight's shows, find Small Bites, book a table or plan a private event.",
     logo: '', gate: 'email', gatePhone: 'off',
     gateText: "Before we start, what's your email? We'll use it to follow up if you'd like. Your name is optional.",
-    suggestions: ['Show me the menu', "What's on tonight?", 'What are the Happy Hour deals?', 'How do I book a table?'],
+    suggestions: ['Show me the menu', "What's on tonight?", "What's in Small Bites?", 'How do I book a table?'],
     phone: '(954) 565-2526', hours: 'Open every day, 11 AM to 2 AM', notice: '', privacyUrl: '',
   }, await fetch(new URL('api/chat-settings.php', SITE).href).then((r) => (r.ok ? r.json() : {})).catch(() => ({})));
   if (!CFG.enabled) return; // switched off in the admin: no button, no chat
@@ -48,7 +48,7 @@
   const GATE = CFG.gate;           // 'email' | 'optional' | 'off'
   const GATE_PHONE = CFG.gatePhone; // 'off' | 'optional' | 'required'
   const GATE_INTRO = CFG.gateText;
-  const CHIP_ICONS = { 'Show me the menu': '\u{1F4CB}', "What's on tonight?": '\u{1F3AD}', 'What are the Happy Hour deals?': '\u{1F379}', 'How do I book a table?': '\u{1F4C5}' };
+  const CHIP_ICONS = { 'Show me the menu': '\u{1F4CB}', "What's on tonight?": '\u{1F3AD}', "What's in Small Bites?": '\u{1F35F}', 'How do I book a table?': '\u{1F4C5}' };
   const SUGGESTIONS = (CFG.suggestions || []).map((text) => ({ icon: CHIP_ICONS[text] || '\u{1F4AC}', label: text, text: text }));
   // Settings are typed by the team, so anything placed into markup is escaped.
   const escHtml = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));

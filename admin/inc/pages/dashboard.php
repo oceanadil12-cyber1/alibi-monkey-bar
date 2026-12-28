@@ -105,10 +105,7 @@ function admin_page_dashboard(): void
     $ov = read_menu_overrides();
     $hiddenItems = count(array_filter($ov['items'] ?? [], fn($o) => !empty($o['hidden'])));
     $customItems = count($ov['custom'] ?? []);
-    $hh = happy_hour_data();
-    $nowMin = (int) date('G') * 60 + (int) date('i');
-    $hhToday = empty($hh['days']) || in_array(strtoupper(date('D')), $hh['days'], true);
-    $hhLive = !empty($hh['enabled']) && $hhToday && $nowMin >= hh_min($hh['start']) && $nowMin < hh_min($hh['end']);
+    $sb = small_bites_public();
     $pickupOn = $store && ($store['pickupEnabled'] ?? true);
     $pickupOpen = $pickupOn && admin_hours_open($store['pickupHours'] ?? [], $tz);
     $deliveryOpen = $store && !empty($store['deliveryEnabled']) && admin_hours_open($store['deliveryHours'] ?? [], $tz);
@@ -129,8 +126,8 @@ function admin_page_dashboard(): void
         . check_row(empty($store['deliveryEnabled']) ? 'off' : ($deliveryOpen ? 'ok' : 'off'),
             'Delivery: ' . (empty($store['deliveryEnabled']) ? 'switched off' : ($deliveryOpen ? 'taking orders' : 'closed')),
             h(!empty($store['deliveryEnabled']) ? admin_hours_today($store['deliveryHours'] ?? [], $tz) . ' · fee ' . fmt_money((int) ($store['deliveryFee'] ?? 0)) : 'Turn it on in Store settings'), admin_url('settings'))
-        . check_row($hhLive ? 'ok' : 'off', 'Happy Hour: ' . (empty($hh['enabled']) ? 'hidden on the site' : ($hhLive ? 'on now' : 'not right now')),
-            h((empty($hh['days']) ? '' : days_label($hh['days']) . ' · ') . hh_fmt($hh['start']) . ' – ' . hh_fmt($hh['end']) . ' · ' . count($hh['items']) . ' items'), admin_url('happy-hour'))
+        . check_row($sb['items'] ? 'ok' : 'off', 'Small Bites: ' . ($sb['items'] ? plural(count($sb['items']), 'item') : 'none on the menu'),
+            $sb['tickerEnabled'] ? 'Scrolling ticker on' : 'Scrolling ticker off', admin_url('happy-hour'))
         . $evRow
         . check_row('ok', 'Menu: ' . ($base ? plural(count($base['items']), 'item') : 'unavailable'),
             h(($hiddenItems ? $hiddenItems . ' hidden' : 'none hidden') . ($customItems ? ' · ' . plural($customItems, 'item') . ' you added' : '')), admin_url('menu'))

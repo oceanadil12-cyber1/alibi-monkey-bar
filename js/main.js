@@ -92,66 +92,25 @@ document.addEventListener('DOMContentLoaded', () => {
     document.body.appendChild(script);
   });
 
-  // Happy Hour: content, hours and ticker on/off come from api/happy-hour.php
-  // (editable in the admin). The static markup already in the page is the
-  // fallback used if that can't be reached (e.g. the static preview).
-  (function initHappyHour() {
-    let startMin = 16 * 60, endMin = 18 * 60 + 45, untilLabel = 'until 6:45 PM', days = [];
+  // Small Bites ticker: dishes and prices come from the menu, and the on/off switch
+  // from the admin (api/happy-hour.php). The static markup already in the page is
+  // the fallback used if that can't be reached (e.g. the static preview).
+  (function initSmallBites() {
     const esc = (s) => { const d = document.createElement('div'); d.textContent = String(s); return d.innerHTML; };
-    const money = (p) => '$' + String(p).replace(/^\$/, '');
 
-    function renderFromConfig(hh) {
+    function render(sb) {
       document.querySelectorAll('.hh-ticker').forEach((bar) => {
-        if (!hh.enabled || !hh.tickerEnabled) { bar.remove(); return; }
-        const idle = bar.querySelector('[data-hh-status]');
-        if (idle) idle.dataset.hhIdle = hh.tickerLabel;
+        if (!sb.tickerEnabled || !sb.items.length) { bar.remove(); return; }
+        const label = bar.querySelector('.hh-ticker-label span:last-child');
+        if (label) label.textContent = sb.tickerLabel;
         const items = bar.querySelector('.hh-ticker-items');
-        if (items) {
-          const cheapest = hh.sides.map((s) => parseFloat(s.price)).filter((n) => !isNaN(n)).sort((a, b) => a - b)[0];
-          let html = hh.items.map((i) => `<span>${esc(i.name)} <b>${money(i.price)}</b></span>`).join('');
-          if (cheapest != null) html += `<span>Sides from <b>${money(cheapest)}</b></span>`;
-          html += '<span class="hh-ticker-cta">See the Happy Hour menu →</span>';
-          items.innerHTML = html;
-        }
+        if (items) items.innerHTML = sb.items.map((i) => `<span>${esc(i.name)} <b>${esc(i.price)}</b></span>`).join('') + '<span class="hh-ticker-cta">See the Small Bites menu →</span>';
       });
-      const section = document.getElementById('happy-hour');
-      if (section) {
-        if (!hh.enabled) { section.hidden = true; }
-        else {
-          const label = section.querySelector('.section-label');
-          if (label) label.textContent = hh.timeLabel;
-          const note = section.querySelector('.happy-hour-head p');
-          if (note) note.textContent = hh.note;
-          const list = section.querySelector('.menu-items');
-          if (list) list.innerHTML = hh.items.map((i) => `<div class="menu-item"><div class="menu-item-info"><h3>${esc(i.name)}</h3>${i.desc ? `<p>${esc(i.desc)}</p>` : ''}</div><div class="menu-item-price"><span>${money(i.price)}</span></div></div>`).join('');
-          const sides = section.querySelector('.happy-hour-sides');
-          if (sides) sides.innerHTML = hh.sides.map((s) => `<span>${esc(s.name)} <strong>${money(s.price)}</strong></span>`).join('');
-        }
-      }
-      startMin = hh.startMin; endMin = hh.endMin; untilLabel = hh.untilLabel; days = hh.days || [];
     }
-
-    const updateStatus = () => {
-      const parts = new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', weekday: 'short', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).formatToParts(new Date());
-      const mins = Number(parts.find((p) => p.type === 'hour').value) * 60 + Number(parts.find((p) => p.type === 'minute').value);
-      const today = parts.find((p) => p.type === 'weekday').value.toUpperCase(); // "TUE"
-      const live = (!days.length || days.includes(today)) && mins >= startMin && mins < endMin;
-      document.querySelectorAll('[data-hh-status]').forEach((el) => {
-        el.classList.toggle('is-live', live);
-        const bar = el.closest('.hh-ticker');
-        if (bar) bar.classList.toggle('is-live', live);
-        if (live) { el.textContent = 'Happy Hour is on now · ' + untilLabel; el.hidden = false; }
-        else if (el.dataset.hhIdle) { el.innerHTML = el.dataset.hhIdle; }
-        else { el.hidden = true; }
-      });
-    };
-
     const duplicateTicker = () => document.querySelectorAll('.hh-ticker-items').forEach((list) => {
       if (!list.dataset.cloned) { list.dataset.cloned = '1'; list.parentNode.appendChild(list.cloneNode(true)); }
     });
-
-    const finish = () => { updateStatus(); setInterval(updateStatus, 60000); duplicateTicker(); };
-    fetch('api/happy-hour.php').then((r) => r.ok ? r.json() : Promise.reject()).then((hh) => { renderFromConfig(hh); finish(); }).catch(finish);
+    fetch('api/happy-hour.php').then((r) => r.ok ? r.json() : Promise.reject()).then(render).catch(() => {}).finally(duplicateTicker);
   })();
 
   // Mobile menu toggle

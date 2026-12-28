@@ -105,6 +105,24 @@
     },
     "categories": [
         {
+            "id": "small-bites",
+            "name": "Small Bites",
+            "itemIds": [
+                "new27-chips-salsa-small-bite",
+                "new27-mini-guacamole-chips",
+                "new27-mini-nachos",
+                "new27-steamed-edamame-small-bite",
+                "new27-alibi-s-famous-wings-4",
+                "new27-crunchy-beef-taco",
+                "new27-vegetable-egg-roll-1",
+                "new27-angus-cheeseburger-slider",
+                "new27-chicken-quesadilla-2-pieces",
+                "new27-chicken-tenders-2",
+                "new27-crispy-french-fries-small-bite",
+                "new27-golden-onion-rings-small-bite"
+            ]
+        },
+        {
             "id": "appetizers",
             "name": "Small Plates",
             "itemIds": [
@@ -232,24 +250,6 @@
                 "new-turkey-bacon-ranch-wrap",
                 "1616",
                 "new-alibi-junior-club"
-            ]
-        },
-        {
-            "id": "small-bites",
-            "name": "Small Bites",
-            "itemIds": [
-                "new27-chips-salsa-small-bite",
-                "new27-mini-guacamole-chips",
-                "new27-mini-nachos",
-                "new27-steamed-edamame-small-bite",
-                "new27-alibi-s-famous-wings-4",
-                "new27-crunchy-beef-taco",
-                "new27-vegetable-egg-roll-1",
-                "new27-angus-cheeseburger-slider",
-                "new27-chicken-quesadilla-2-pieces",
-                "new27-chicken-tenders-2",
-                "new27-crispy-french-fries-small-bite",
-                "new27-golden-onion-rings-small-bite"
             ]
         },
         {

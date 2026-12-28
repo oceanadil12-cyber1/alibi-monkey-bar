@@ -135,17 +135,13 @@
     const m = state.menu;
     const nav = document.getElementById('menu-nav');
     if (nav) {
-      // "Happy Hour" goes first and opens the full Happy Hour menu section on the page.
-      const hasHappyHour = document.getElementById('happy-hour');
-      const links = m.categories
-        .filter((c) => !(hasHappyHour && c.id === 'happy-hour'))
-        .map((c) => `<a href="#cat-${esc(c.id)}">${esc(c.name.replace('Cold Sandwiches & Wraps', 'Cold Sandwiches').replace('Dressings & Sauces', 'Sauces'))}</a>`);
-      if (hasHappyHour) links.unshift('<a href="#happy-hour">Happy Hour</a>');
+      const links = m.categories.map((c) => `<a href="#cat-${esc(c.id)}">${esc(c.name)}</a>`);
       nav.insertAdjacentHTML('afterbegin', links.join(''));
     }
     root.innerHTML = m.categories.map((c) => `
       <div class="menu-category order-category" id="cat-${esc(c.id)}">
         <div class="menu-category-header"><h3>${esc(c.name)}</h3><div class="line"></div></div>
+        ${c.id === 'small-bites' ? '<p class="menu-category-note">Big flavor. Small plates.</p>' : ''}
         <div class="order-grid">
           ${c.itemIds.map((id) => {
             const it = m.items[id];
@@ -168,6 +164,12 @@
       if (card && !card.disabled) openItem(card.dataset.item);
     });
     renderStatus();
+    // Links like menu.html#small-bites or #drinks: go there now that the menu has its full height.
+    const target = /^#[\w-]+$/.test(location.hash) && document.getElementById(location.hash.slice(1));
+    if (target && window.scrollY < 200) {
+      const go = () => target.scrollIntoView({ behavior: 'instant', block: 'start' });
+      if (document.readyState === 'complete') go(); else window.addEventListener('load', go, { once: true });
+    }
   }
 
   function renderStatus() {

@@ -7,12 +7,12 @@
 if (!defined('ADMIN')) { http_response_code(403); exit('Forbidden'); }
 
 // The same libraries the public site uses, so the admin edits exactly what the
-// website reads (menu overrides, store settings, Happy Hour) and the logs it writes.
+// website reads (menu overrides, store settings, Small Bites) and the logs it writes.
 require_once __DIR__ . '/../../api/lib.php';
 require_once __DIR__ . '/../../api/chat-log.php';        // chat_log_conversations(), geo_distance()
 require_once __DIR__ . '/../../api/menu.php';            // load_menu_base(), load_menu()
 require_once __DIR__ . '/../../api/menu-overrides.php';  // read/write local menu overrides + store settings
-require_once __DIR__ . '/../../api/happy-hour.php';      // happy_hour_data(), write_happy_hour()
+require_once __DIR__ . '/../../api/happy-hour.php';      // small_bites_public(), small_bites_settings()
 require_once __DIR__ . '/../../api/chat-settings.php';   // chat_settings(), chat_settings_save()
 require_once __DIR__ . '/../../api/gift-cards-lib.php';  // gift cards: settings, codes, Square, emails
 require_once __DIR__ . '/../../api/team-users.php';      // team accounts: who is signed in

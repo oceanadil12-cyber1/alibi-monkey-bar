@@ -122,7 +122,7 @@ and more in natural language.
 | --- | --- | --- |
 | Hours, policies, reservations, FAQs | `data/chatbot-knowledge.md` | Admin Panel → Knowledge |
 | Weekly show lineup | `events.html` | Admin Panel → Events |
-| Happy Hour and drinks | `menu.html` | Edit page / Admin |
+| Small Bites and drinks | `menu.html` | Edit page / Admin |
 | Food menu, prices, pickup/delivery | Square | Change in Square |
 | Current time and tonight's shows | Injected per request | Automatic |
 
@@ -177,7 +177,7 @@ Replies include:
 
 | Section | File | Capabilities |
 | --- | --- | --- |
-| **Dashboard** | `dashboard.php` | Action items (new orders, reservations, unread messages), 2-week activity chart, live status (pickup/delivery/Happy Hour on/off), setup health checks |
+| **Dashboard** | `dashboard.php` | Action items (new orders, reservations, unread messages), 2-week activity chart, live status (pickup/delivery/Small Bites on/off), setup health checks |
 | **Orders** | `orders.php` | Order queue with status workflow (New → Preparing → Ready → Completed), team notes, printable ticket, sales totals, spreadsheet export |
 | **Dine-In** | `dine-in.php` | Waiter ordering interface — select table, browse menu, build order, add special instructions, submit to KDS |
 | **Reservations** | `reservations.php` | Table request management — confirm or decline with ready-made email, notes, upcoming and past views |
@@ -188,7 +188,7 @@ Replies include:
 | **Knowledge** | `knowledge.php` | Edit chatbot knowledge base with version history and one-click restore |
 | **Events** | `events.php` | Add/edit weekly and one-night events with poster upload (cropping editor, size guide), publish to Events page and home slider |
 | **Menu & Food** | `menu.php` | Hide items, change prices, pickup/delivery-only flags, delivery surcharge, prep time, descriptions, custom dishes |
-| **Happy Hour** | `happy-hour.php` | Happy Hour menu, start/end times, scrolling ticker |
+| **Small Bites** | `happy-hour.php` | Small Bites list, scrolling ticker on/off |
 | **Store Settings** | `settings.php` | Business details, hours, delivery area (ZIPs), fees, minimums, prep time |
 | **Activity Log** | `activity.php` | Audit trail of sign-ins and changes |
 
@@ -280,7 +280,7 @@ A waiter-facing ordering interface within the Admin Panel:
 | `api/chat.php` | POST | AI chat assistant |
 | `api/contact.php` | POST | Contact and reservation form submissions |
 | `api/subscribe.php` | POST | Newsletter sign-up (CSV + Square Customers) |
-| `api/happy-hour.php` | GET/POST | Happy Hour data read/write |
+| `api/happy-hour.php` | GET/POST | Small Bites data read/write |
 | `api/kds.php` | POST | KDS order management and settings |
 | `api/chats.php` | — | Legacy redirect to Admin Panel |
 
@@ -298,7 +298,7 @@ Tables are created by `api/setup.sql`; the connection lives in `api/db.php`
 | Newsletter subscribers | MySQL | `subscribers` table |
 | "Call a waiter" requests | MySQL | `waiter_calls` table |
 | Admin activity log | MySQL | `admin_activity` table |
-| KDS settings, Happy Hour, menu overrides, store settings | MySQL (JSON values) | `settings` table |
+| KDS settings, Small Bites, menu overrides, store settings | MySQL (JSON values) | `settings` table |
 | Guest records kept while the database is down | JSONL | `api/data/unsaved/` (moved in from the admin dashboard) |
 | Events | JSON | `api/data/events.json` |
 | Menu cache | JSON | `api/cache/menu.json` |
@@ -391,7 +391,7 @@ alibi-monkey-bar/
 │   ├── chat-cards.php        Show/package cards
 │   ├── chat-log.php          Chat logging
 │   ├── chat-insights.php     Chat analytics
-│   ├── happy-hour.php        Happy Hour data
+│   ├── happy-hour.php        Small Bites data
 │   ├── contact.php           Forms (contact + reservation)
 │   ├── subscribe.php         Newsletter sign-up
 │   ├── kds.php               KDS API

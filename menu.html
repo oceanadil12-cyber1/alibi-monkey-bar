@@ -39,24 +39,27 @@
     </div>
   </section>
 
-  <!-- HAPPY HOUR TICKER (details from the Square site's Happy Hour Menu page) -->
-  <a class="hh-ticker" href="#happy-hour" aria-label="Happy Hour every day 4 to 6:45 PM. See the Happy Hour menu.">
+  <!-- SMALL BITES TICKER (dishes and prices come from the menu, js/main.js) -->
+  <a class="hh-ticker" href="#small-bites" aria-label="Small Bites from $5. See the Small Bites menu.">
     <span class="hh-ticker-label">
       <span class="hh-ticker-dot"></span>
-      <span data-hh-status data-hh-idle="Happy Hour &middot; Daily 4&ndash;6:45 PM">Happy Hour &middot; Daily 4&ndash;6:45 PM</span>
+      <span>Small Bites &middot; From $5</span>
     </span>
     <span class="hh-ticker-track" aria-hidden="true">
       <span class="hh-ticker-items">
-        <span>Mini Nachos <b>$6.99</b></span>
-        <span>Mexican Street Tacos <b>$6</b></span>
-        <span>Champ Slider &amp; Fries <b>$6.99</b></span>
-        <span>BBQ Pork Slider &amp; Fries <b>$6.99</b></span>
-        <span>4 oz. Burger &amp; Fries <b>$6.99</b></span>
-        <span>Bacon Cheese Dog &amp; Fries <b>$6.99</b></span>
-        <span>Wings (5) <b>$6.99</b></span>
-        <span>Chicken Quesadilla <b>$11.99</b></span>
-        <span>Sides from <b>$3</b></span>
-        <span class="hh-ticker-cta">See the Happy Hour menu &rarr;</span>
+        <span>Chips &amp; Salsa <b>$6</b></span>
+        <span>Mini Guacamole &amp; Chips <b>$8</b></span>
+        <span>Mini Nachos <b>$8</b></span>
+        <span>Steamed Edamame <b>$8</b></span>
+        <span>Alibi's Famous Wings (4) <b>$8</b></span>
+        <span>Crunchy Beef Taco <b>$5</b></span>
+        <span>Vegetable Egg Roll (1) <b>$6</b></span>
+        <span>Angus Cheeseburger Slider <b>$6</b></span>
+        <span>Chicken Quesadilla (2 Pieces) <b>$12</b></span>
+        <span>Chicken Tenders (2) <b>$8</b></span>
+        <span>Crispy French Fries <b>$5</b></span>
+        <span>Golden Onion Rings <b>$6</b></span>
+        <span class="hh-ticker-cta">See the Small Bites menu &rarr;</span>
       </span>
     </span>
   </a>
@@ -99,76 +102,6 @@
         </a>
       </div>
 
-      <!-- HAPPY HOUR (from the Square site's Happy Hour Menu page) -->
-      <div class="happy-hour" id="happy-hour">
-        <div class="happy-hour-head">
-          <span class="section-label">Every Day &middot; 4 PM &ndash; 6:45 PM</span>
-          <h2 class="section-title">Happy Hour <em>Menu</em></h2>
-          <p>Some of our most popular items, made and specially priced.</p>
-          <span class="happy-hour-live" data-hh-status hidden></span>
-        </div>
-        <div class="menu-items">
-          <div class="menu-item">
-            <div class="menu-item-info">
-              <h3>Mini Nachos</h3>
-              <p class="menu-item-extra">Add chicken +$4 &middot; add beef +$6</p>
-            </div>
-            <div class="menu-item-price"><span>$6.99</span></div>
-          </div>
-          <div class="menu-item">
-            <div class="menu-item-info">
-              <h3>Mexican Street Tacos</h3>
-              <p>Chicken or pork</p>
-            </div>
-            <div class="menu-item-price"><span>$6</span></div>
-          </div>
-          <div class="menu-item">
-            <div class="menu-item-info">
-              <h3>Chicken Quesadilla</h3>
-            </div>
-            <div class="menu-item-price"><span>$11.99</span></div>
-          </div>
-          <div class="menu-item">
-            <div class="menu-item-info">
-              <h3>BBQ Pork Slider &amp; Fries</h3>
-              <p>One slider with fries</p>
-            </div>
-            <div class="menu-item-price"><span>$6.99</span></div>
-          </div>
-          <div class="menu-item">
-            <div class="menu-item-info">
-              <h3>Champ Slider &amp; Fries</h3>
-              <p>One slider with fries</p>
-            </div>
-            <div class="menu-item-price"><span>$6.99</span></div>
-          </div>
-          <div class="menu-item">
-            <div class="menu-item-info">
-              <h3>4 oz. Burger &amp; Fries</h3>
-            </div>
-            <div class="menu-item-price"><span>$6.99</span></div>
-          </div>
-          <div class="menu-item">
-            <div class="menu-item-info">
-              <h3>Bacon Cheese Dog &amp; Fries</h3>
-            </div>
-            <div class="menu-item-price"><span>$6.99</span></div>
-          </div>
-          <div class="menu-item">
-            <div class="menu-item-info">
-              <h3>Wings (5)</h3>
-              <p>Mild, hot or BBQ, with bleu cheese or ranch</p>
-            </div>
-            <div class="menu-item-price"><span>$6.99</span></div>
-          </div>
-        </div>
-        <div class="happy-hour-sides">
-          <span>Side Fries <strong>$3</strong></span>
-          <span>Side Onion Rings <strong>$4</strong></span>
-          <span>Side Salad <strong>$3</strong></span>
-        </div>
-      </div>
-
       <!-- FIRST COURSE OFFER (2027 menu, dine-in only) -->
       <div class="first-course" id="first-course">
         <div class="first-course-head">
@@ -206,6 +139,7 @@
         <p class="first-course-note">Excludes discounted food specials and Small Bites.</p>
       </div>
 
+      <div id="small-bites" class="menu-drinks-anchor"></div>
       <div id="order-menu" class="order-menu">
         <p class="order-loading">Loading our menu&hellip;</p>
       </div>
@@ -596,8 +530,8 @@
     <a href="tel:+19545652526" class="cta-call"><i class="fas fa-phone"></i> Call Now</a>
     <a href="contact.html#reserve" class="cta-reserve">Reserve A Table</a>
   </div>
-  <script src="js/main.js?v=20261208"></script>
-  <script src="js/order.js?v=20261208"></script>
-  <script src="js/chat.js?v=20261225"></script>
+  <script src="js/main.js?v=20261228"></script>
+  <script src="js/order.js?v=20261228b"></script>
+  <script src="js/chat.js?v=20261228"></script>
 </body>
 </html>
