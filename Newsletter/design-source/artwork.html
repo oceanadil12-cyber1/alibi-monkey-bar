@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><title>Alibi newsletter artwork (600px wide, rendered at 2x)</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:600px;background:#020c0c;color:#fff;font-family:"Century Gothic","URW Gothic",sans-serif;overflow:hidden}
+section{position:relative;width:600px;overflow:hidden}
+.cap{font-weight:bold;text-transform:uppercase}
+
+/* 1. the sign */
+.sign{height:640px;background:#020c0c}
+.wall{position:absolute;inset:0 0 150px;background:
+  radial-gradient(420px 250px at 50% 62%,rgba(33,190,176,.62),rgba(12,96,90,.42) 45%,rgba(2,12,12,0) 100%),
+  repeating-linear-gradient(90deg,#04201f 0 3px,#0b3a38 10px,#0a3331 18px,#031918 27px,#020f0f 30px)}
+.wall:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#020c0c 0,rgba(2,12,12,.72) 26%,rgba(2,12,12,0) 58%),radial-gradient(390px 330px at 50% 66%,transparent 40%,rgba(2,12,12,.86) 100%)}
+.top{position:absolute;left:0;right:0;bottom:0;height:150px;background:linear-gradient(180deg,#0e4642 0,#062523 5%,#031413 55%,#020c0c 100%)}
+.top:before{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:linear-gradient(90deg,transparent,#7ff3e6 30%,#ffe2a0 68%,transparent)}
+.line{position:absolute;left:0;right:0;top:66px;text-align:center;font-size:45px;line-height:54px;letter-spacing:.5px}
+.sign svg.logo{position:absolute;left:30px;top:222px;width:540px;overflow:visible}
+.sign svg.refl{position:absolute;left:30px;top:462px;width:540px;overflow:visible;transform:scaleY(-.62);opacity:.55;filter:blur(3px)}
+.fade{position:absolute;left:0;right:0;bottom:0;height:146px;background:linear-gradient(180deg,rgba(2,12,12,.15),rgba(2,12,12,.72) 45%,#020c0c 82%)}
+
+/* 2. the gift */
+.gift{height:600px;background:radial-gradient(420px 300px at 50% 60%,#0c4a46 0,#052322 48%,#020c0c 100%)}
+.excuse{position:absolute;left:0;right:0;top:14px;text-align:center;font-size:25px;line-height:38px;color:#cfe9e5}
+.excuse b{color:#ffcb62}
+.card{position:absolute;border-radius:20px;overflow:hidden}
+.black{width:410px;height:258px;left:44px;top:150px;transform:rotate(-7deg);background:linear-gradient(140deg,#1b2b2b 0,#0a1213 34%,#060b0c 100%);box-shadow:0 34px 50px -12px rgba(0,0,0,.85),0 0 44px rgba(35,200,185,.3),inset 0 0 0 1.5px rgba(150,240,230,.5)}
+.black svg.cut{position:absolute;inset:0;width:100%;height:100%}
+.black svg.logo{position:absolute;left:78px;top:52px;width:254px;overflow:visible}
+.black .cap{position:absolute;left:84px;bottom:34px;font-size:18px;letter-spacing:4px;color:#ffd98a;font-weight:normal}
+.gold{width:262px;height:165px;left:302px;top:322px;border-radius:15px;transform:rotate(6deg);background:linear-gradient(118deg,#fffdf6 0,#ffe9b8 24%,#fdbf3f 58%,#f5a21b 100%);box-shadow:0 26px 36px -8px rgba(0,0,0,.8),0 0 50px rgba(253,184,51,.38),inset 0 0 0 1.5px rgba(255,255,255,.75);color:#0a1413}
+.gold .big{position:absolute;left:22px;top:14px;font-size:72px;line-height:84px;letter-spacing:2px;font-weight:bold}
+.gold .cap{position:absolute;left:24px;bottom:20px;font-size:17px;line-height:21px;letter-spacing:1px}
+.give{position:absolute;left:0;right:0;top:512px;text-align:center;font-size:31px;line-height:40px;font-weight:bold}
+.give span{color:#ffcb62}
+
+/* 3. the three bars */
+.bars{height:636px;background:#020c0c}
+.bars:before{content:"";position:absolute;left:0;top:110px;width:600px;height:440px;background:radial-gradient(330px 230px at 72% 50%,rgba(253,184,51,.2),transparent 100%)}
+.bars h2{position:absolute;left:34px;top:26px;font-size:45px;line-height:50px}
+.bars svg{position:absolute;left:0;top:156px;width:600px;height:372px;overflow:visible}
+.bars p{position:absolute;left:34px;right:30px;top:552px;font-size:22px;line-height:31px;color:#cfe9e5}
+.bars p b{color:#ffcb62}
+</style></head><body>
+
+<svg width="0" height="0" style="position:absolute"><defs>
+  <linearGradient id="gB" gradientUnits="userSpaceOnUse" x1="816" y1="0" x2="1282" y2="60"><stop offset="0" stop-color="#fff"/><stop offset=".3" stop-color="#fff"/><stop offset=".5" stop-color="#ffd67c"/><stop offset=".72" stop-color="#fdb733"/><stop offset=".92" stop-color="#ffc65a"/><stop offset="1" stop-color="#fff0cc"/></linearGradient>
+  <linearGradient id="gI" gradientUnits="userSpaceOnUse" x1="0" y1="252" x2="0" y2="485"><stop offset="0" stop-color="#fff"/><stop offset=".3" stop-color="#ffd67c"/><stop offset=".72" stop-color="#fdb228"/><stop offset="1" stop-color="#ffcd6a"/></linearGradient>
+  <g id="mark">
+    <path fill="#fff" d="M33 485 205 152H280L460 485H375L345 432H170L200 372H312L243 252 115 485ZM442 152H518V400L462 440 442 415ZM463 465 530 423H665V485H478ZM695 152H772V212H695ZM695 260H772V485H695ZM1347 152H1427V212H1347Z"/>
+    <path fill="url(#gB)" d="M816 152H1140C1212 152 1260 188 1260 238 1260 272 1243 297 1213 313 1257 329 1282 360 1282 398 1282 452 1236 485 1170 485H816V423H1130C1160 423 1178 411 1178 390 1178 368 1160 356 1130 356H816V292H1112C1144 292 1162 276 1162 252 1162 228 1144 212 1112 212H816Z"/>
+    <path fill="url(#gI)" d="M1347 260H1427V485H1347Z"/>
+  </g>
+  <g id="words">
+    <g fill="none" stroke="#fff" stroke-width="10" stroke-linejoin="round">
+      <path d="M514 50H462Q452 50 452 60V94Q452 104 462 104H511V79H486M612 50H558V104H612M558 77H604M660 50H700Q710 50 710 60V94Q710 104 700 104H660Q650 104 650 94V60Q650 50 660 50ZM758 109V50H802Q812 50 812 60V73Q812 83 802 83H758M790 83 814 106M918 50H868Q858 50 858 60V94Q858 104 868 104H917V79H892M966 45V109M1072 50H1018V104H1072M1018 77H1064M1106 45V62M1198 50H1152Q1142 50 1142 60V67Q1142 77 1152 77H1188Q1198 77 1198 87V94Q1198 104 1188 104H1140"/>
+    </g>
+    <text x="70" y="598" textLength="1356" lengthAdjust="spacing" font-family="Century Gothic,URW Gothic,sans-serif" font-size="100" fill="#fff">MONKEY BAR &amp; GRILLE</text>
+  </g>
+  <filter id="halo" x="-30%" y="-60%" width="160%" height="220%"><feGaussianBlur stdDeviation="34"/></filter>
+  <filter id="halo2" x="-20%" y="-40%" width="140%" height="180%"><feGaussianBlur stdDeviation="9"/></filter>
+</defs></svg>
+
+<section class="sign" id="s1">
+  <div class="wall"></div>
+  <div class="top"></div>
+  <svg class="refl" viewBox="20 30 1420 465"><use href="#mark"/></svg>
+  <div class="fade"></div>
+  <div class="line cap">Everyone needs<br>a good</div>
+  <svg class="logo" viewBox="20 30 1420 585">
+    <use href="#mark" filter="url(#halo)" opacity=".75"/>
+    <use href="#mark" transform="translate(7 11)" style="filter:brightness(0)" opacity=".75"/>
+    <use href="#mark" filter="url(#halo2)" opacity=".5"/>
+    <use href="#mark"/><use href="#words"/>
+  </svg>
+</section>
+
+<section class="gift" id="s2">
+  <div class="excuse">For birthdays. For thank-yous.<br>For holidays. <b>For “I completely forgot.”</b></div>
+  <div class="card black">
+    <svg class="cut" viewBox="0 0 410 258" preserveAspectRatio="none">
+      <defs><linearGradient id="t" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2fd6c6" stop-opacity=".75"/><stop offset="1" stop-color="#0a4f4a" stop-opacity=".15"/></linearGradient></defs>
+      <path fill="url(#t)" d="M0 0H128L0 96Z"/><path fill="url(#t)" d="M410 258H268L410 150Z"/><path fill="#fff" opacity=".05" d="M176 0H262L70 258H0V236Z"/>
+    </svg>
+    <svg class="logo" viewBox="20 30 1420 585"><use href="#mark"/><use href="#words"/></svg>
+    <div class="cap">Gift card</div>
+  </div>
+  <div class="card gold"><div class="big">$10</div><div class="cap">Appreciation<br>card</div></div>
+  <div class="give">Give Alibi. <span>Get a little extra.</span></div>
+</section>
+
+<section class="bars" id="s3">
+  <h2 class="cap">Three bars.<br>Three bonuses.</h2>
+  <svg viewBox="0 0 600 372">
+    <defs>
+      <linearGradient id="r" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="520" y2="40"><stop offset="0" stop-color="#fff"/><stop offset=".44" stop-color="#fff"/><stop offset=".6" stop-color="#ffdc8d"/><stop offset=".8" stop-color="#fdb733"/><stop offset="1" stop-color="#ffc95f"/></linearGradient>
+      <linearGradient id="ri" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".35" stop-color="#ffd67c"/><stop offset="1" stop-color="#fdb228"/></linearGradient>
+    </defs>
+    <g fill="url(#r)" fill-rule="evenodd">
+      <path d="M0 0H385A115 115 0 0 1 385 230H0ZM0 98H385A17 17 0 0 1 385 132H0Z"/>
+      <path d="M0 132H405A119 119 0 0 1 405 370H0ZM0 230H405A21 21 0 0 1 405 272H0Z"/>
+    </g>
+    <path fill="#fff" d="M544 0H588V44H544Z"/><path fill="url(#ri)" d="M544 74H588V370H544Z"/>
+    <g font-family="Century Gothic,URW Gothic,sans-serif" font-weight="bold" fill="#061514">
+      <g font-size="41"><text x="34" y="64">BUY $50</text><text x="34" y="196">BUY $100</text><text x="34" y="336">BUY $200</text></g>
+      <g font-size="49"><text x="262" y="67">GET $10</text><text x="262" y="199">GET $20</text><text x="262" y="339">GET $40</text></g>
+    </g>
+  </svg>
+  <p>A <b>$10 appreciation card</b> for every <b>$50</b><br>in gift cards purchased.</p>
+</section>
+</body></html>
